@@ -69,7 +69,7 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
   <div id="result"></div>
   <div class="card"><h2 style="margin-bottom:12px">조건 바꾸기</h2><div id="crowd2"><div class="field"><label for="n">바로 앞 몇 줄만 앉아 있다면 <b id="nv"></b></label><div class="stepper"><button type="button" id="nm" aria-label="한 줄 줄이기">−</button><input type="range" id="n" min="0" max="22" step="1"><button type="button" id="np" aria-label="한 줄 늘리기">+</button></div><small>그보다 앞쪽 줄은 일어선 것으로 봅니다.</small></div></div><div class="two">
     <div class="field"><label for="eye">휠체어에 앉은 눈높이 <b id="eyev"></b></label><input type="range" id="eye" min="1.05" max="1.35" step="0.05"></div>
-    <div class="field" id="backf"><label for="back">앞 끝에서 눈까지의 거리 <b id="backv"></b></label><input type="range" id="back" min="0.3" max="1.9" step="0.02"><small>휠체어 자리의 앞 끝에서 잰 거리입니다. 앞으로 당길수록 내려다보는 각도가 커집니다.</small></div>
+    <div class="field" id="backf"><label for="back">앞 끝에서 눈까지의 거리 <b id="backv"></b></label><input type="range" id="back" min="0.3" max="1.9" step="0.02"><small>휠체어 자리의 앞 끝에서 눈까지 잰 거리입니다. 바퀴나 발판의 위치가 아니어서, 이 값을 그대로 이동 안내 거리로 쓸 수는 없습니다.</small></div>
     <div class="field"><label for="up">휠체어 자리 높이기 <b id="upv"></b></label><input type="range" id="up" min="0" max="0.8" step="0.05"></div>
     </div><details class="more"><summary>관객 키, 무대 높이, 공연자 거리도 바꾸기</summary><div class="two">
     <div class="field"><label for="st">일어선 관객의 키 <b id="stv"></b></label><input type="range" id="st" min="1.50" max="1.85" step="0.05"></div>
@@ -85,7 +85,7 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
 <div class="card panel" id="p-scenes"><p class="lead">공연 내내 가려지는 것이 아니어도, 관객이 일어서는 곡과 앙코르에서 가려질 수 있습니다.</p><div id="scenes"></div><p class="note">장면은 예시이고 실제로는 주최 측이 공연 순서에 맞춰 넣습니다.</p></div>
 <div class="card panel" id="p-prio"><p class="lead">지금 값에서 조금만 달라도 목표 충족 여부가 뒤바뀌는 치수가 위에 옵니다.</p><div id="prio"></div><p class="note">값을 하나씩 범위 안에서 바꿔, 앞 관객이 앉아 있을 때 목표를 충족하는지가 뒤바뀌는 가장 가까운 값을 찾았습니다. 괄호 안은 그 값에서 보이는 비율입니다.</p></div>
 <div class="card panel" id="p-sheet"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0">공연 전 시야 점검표</h2><button class="chip" type="button" onclick="print()">인쇄하기</button></div><div id="sheet"></div><p class="note">위에서 고른 조건이 그대로 들어갑니다. 출처가 '가정'인 값은 현장 조건을 반영해 다시 계산할 수 있습니다.</p></div>
-<div class="card panel" id="p-about"><div id="about"></div><p>객석의 줄 간격과 단 높이, 줄 수는 한국체육산업개발㈜이 공공데이터포털에 공개한 올림픽공원 공연장 실감형 콘텐츠의 3D 모형(2026-12-01 내려받음)에서 읽었습니다.</p><p>휠체어에 앉은 눈높이, 앉은 관객의 머리 높이 1.30 m, 관객 머리가 등받이 0.30 m 앞에 있다는 것, 공연자 키 1.70 m, 무대 위치와 높이는 가정값입니다. 그래서 이 화면의 숫자는 검토값이고, 실제 안내 범위는 현장 치수와 공연별 무대 배치를 확인한 뒤 정해야 합니다.</p><p>비율은 한 지점에 선 키 1.7 m 공연자의 세로 길이 가운데 보이는 부분입니다. 옆에서 본 단면(2차원) 계산이어서 옆 사람 머리 사이로 보이는 경우, 난간, 스크린은 넣지 않았습니다. 목표는 90%로 두었습니다.</p></div>
+<div class="card panel" id="p-about"><div id="about"></div><p>객석의 줄 간격과 단 높이, 줄 수는 한국체육산업개발㈜이 공공데이터포털에 공개한 올림픽공원 공연장 실감형 콘텐츠의 3D 모형(2026-12-01 내려받음)에서 읽었습니다.</p><p>휠체어에 앉은 눈높이, 앉은 관객의 머리 높이 1.30 m, 관객 머리가 등받이 0.30 m 앞에 있다는 것, 공연자 키 1.70 m, 무대 위치와 높이는 가정값입니다. 그래서 이 화면의 숫자는 검토값이고, 실제 안내 범위는 현장 치수와 공연별 무대 배치를 확인한 뒤 정해야 합니다.</p><p>비율은 한 지점에 선 키 1.7 m 공연자의 세로 길이 가운데 보이는 부분입니다. 옆에서 본 단면(2차원) 계산이어서 옆 사람 머리 사이로 보이는 경우, 난간, 스크린은 넣지 않았습니다. 목표 90%는 시연을 위해 정한 검토 목표이고, 법정 기준이나 검증된 접근성 기준이 아닙니다.</p></div>
 <footer>2026년도 공공데이터 활용 경진대회 출품작 시연 페이지입니다. 자료: 공공데이터포털 한국체육산업개발㈜ 올림픽공원 공연장 실감형 콘텐츠.</footer>
 </div></main>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -198,7 +198,7 @@ function render(){const R=V.rows,L=lowest(S.n),sit=lowest(R),stand=lowest(0),nee
   const who=R===0?"난간 위로":S.n===0?"모두 일어섰을 때":S.n>=R?"모두 앉았을 때":`바로 앞 ${S.n}줄만 앉았을 때`;
   $("result").innerHTML=zone;
   $("now").innerHTML=`<div>${who}: 공연자 키의 <b style="font-size:22px">${pct(L.low)}%</b>가 보입니다</div><div class="bar"><i style="width:${pct(L.low)}%"></i></div>`;
-  const shFor=l=>l.low<=T()?"지금 높이로 충족":(S.sh+l.low-T()>6?`해결되지 않음 (계산상 ${(S.sh+l.low-T()).toFixed(0)} m)`:`${(S.sh+l.low-T()).toFixed(1)} m 이상`);
+  const shFor=l=>l.low<=T()?"지금 높이로 충족":(S.sh+l.low-T()>6?`계산상 약 ${(S.sh+l.low-T()).toFixed(0)} m 필요. 현실적인 대안으로 보기 어려움`:`${(S.sh+l.low-T()).toFixed(1)} m 이상`);
   const upTxt=u=>u===null?"1.2 m로도 미달":u===0?"지금 높이로 충족":`기본 높이보다 ${m2(u)}${more(u)}`;
   const eyes=[1.05,1.10,1.15,1.20,1.25,1.30,1.35],warn='background:var(--warnbg);color:var(--warn)';
   $("opts").innerHTML=`<table><tr><th>검토 대안</th><th>앞 관객이 앉아 있을 때 ${g}% 이상 보이려면</th><th>앞 관객이 모두 일어서도 ${g}% 이상 보이려면</th><th>운영 부담과 확인할 것</th></tr>
