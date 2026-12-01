@@ -3,7 +3,7 @@
 <meta name="description" content="앞 관객이 일어섰을 때 휠체어석에서 무대가 보이는지 공연 전에 확인합니다.">
 <style>
 :root{--navy:#1f3864;--ink:#1b2430;--sub:#5a6675;--line:#d5dbe3;--bg:#f6f4ef;--ok:#1d6b45;--okbg:#e8f4ee;--warn:#8a3b00;--warnbg:#fdecdc;--soft:#e9eef6}
-*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 header{background:var(--navy);color:#fff;padding:26px 20px 22px}.wrap{max-width:1120px;margin:0 auto}
 header h1{margin:0;font-size:30px;font-weight:700}header p{margin:6px 0 0;opacity:.95;font-size:17px}header .asof{font-size:12.5px;opacity:.75;margin-top:8px}
 main{padding:18px 16px 44px}
@@ -74,7 +74,7 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
   </div>
 </div>
 <div class="side">
-  <div class="card"><div class="field" style="margin-bottom:6px"><label for="venue">공연장</label><select id="venue" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select><small id="vnote"></small></div></div>
+  <div class="card"><div class="field" style="margin-bottom:6px"><label for="venue">공연장</label><select id="venue" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select><small id="vnote"></small></div><div class="two" id="customf" hidden style="margin-top:10px"><div class="field" style="margin-bottom:8px"><label for="c_tread">줄 간격 (m)</label><input type="number" id="c_tread" step="0.01" min="0.5" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_riser">단 높이 (m)</label><input type="number" id="c_riser" step="0.01" min="0.05" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_step">자리와 앞줄의 높이 차 (m)</label><input type="number" id="c_step" step="0.01" min="0.01" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_rows">앞줄 수</label><input type="number" id="c_rows" step="1" min="1" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div></div></div>
   <div class="card" id="crowd"><h2 style="margin-bottom:10px">앞 관객이</h2>
     <div class="big"><button id="b0" type="button">모두 앉음</button><button id="b1" type="button">모두 일어섬</button></div>
     <div class="field"><label for="n">바로 앞 몇 줄만 앉히기 <b id="nv"></b></label><div class="stepper"><button type="button" id="nm" aria-label="한 줄 줄이기">−</button><input type="range" id="n" min="0" max="22" step="1"><button type="button" id="np" aria-label="한 줄 늘리기">+</button></div><small>그보다 앞쪽 줄은 일어선 것으로 봅니다.</small></div>
@@ -101,7 +101,10 @@ const VENUES=[
   xy:Array.from({length:22},(_,k)=>k<8?[.30+.96*k,-(.33+.35*k)]:[.30+.96*7+1.6+.96*(k-8),Math.max(-5.93,-(3.80+.21*(k-8)))]),
   where:"1층 22열 바로 뒤의 평평한 바닥(깊이 3.0 m, 22열 바닥보다 0.33 m 높음). 좌우 6칸씩 12석. 그 안에서 휠체어가 서는 위치는 모형에 없어 0.90 m로 가정",src:"3D 모형에서 바닥 높이를 읽고 좌석배치도의 휠체어석 표시와 대조"},
  {id:"handball",name:"SK올림픽핸드볼경기장 2층 휠체어석",tread:.84,riser:.53,step:0,rows:0,drop:3.75,edge:0,back:.60,backMin:.30,backMax:3.0,depth:3.7,dist:30,sh:1.8,ok:true,rail:{top:1.16,off:0},
-  where:"2층 고정 스탠드 맨 앞의 평평한 띠(너비 3.7 m, 경기장 바닥보다 3.75 m 높음). 20석. 같은 높이의 앞줄은 없고 앞 끝에 높이 1.16 m 난간이 있음. 눈의 위치 0.60 m와 무대 거리 30 m는 가정",src:"3D 모형에서 띠와 난간 높이를 읽음. 위치는 도면 범례(장애인석 20석)와 예매처 좌석안내 그림에 따름"},
+  where:"2층 고정 스탠드 맨 앞의 평평한 띠(너비 3.7 m, 경기장 바닥보다 3.75 m 높음). 20석. 같은 높이의 앞줄은 없고 앞 끝에 높이 1.16 m 난간이 있음. 눈의 위치 0.60 m와 무대 거리 30 m는 가정",src:"3D 모형에서 띠와 난간 높이를 읽음. 위치는 도면 범례(장애인석 20석)와 예매처 좌석안내 그림에 따름"}, {id:"lake",name:"88호수수변무대 (휠체어 위치 가정)",tread:.77,riser:.40,step:.40,rows:6,drop:2.8,edge:.44,back:.60,backMin:.30,backMax:2.0,depth:2.5,dist:16,sh:1.0,ok:false,
+  where:"계단식 객석 6단(줄 간격 0.77 m, 단 높이 0.40 m)의 맨 위 뒤쪽에 휠체어가 선다고 가정. 공식 안내와 배치도에 휠체어석 표시가 없음",src:"객석 단은 3D 모형에서 읽음. 휠체어 위치, 무대 거리 16 m, 무대 높이 1.0 m는 가정"},
+ {id:"custom",name:"직접 입력 (다른 공연장)",custom:true,tread:.90,riser:.30,step:.30,rows:15,drop:4.8,edge:.44,back:.60,backMin:.30,backMax:2.0,depth:2.5,dist:25,sh:1.5,ok:false,
+  where:"직접 넣은 치수로 계산",src:"사용자가 넣은 값"},
 ];
 const P={sitTop:1.30,perf:1.70,stageR:8,goal:.9};
 const q=new URLSearchParams(location.search);
@@ -111,7 +114,8 @@ for(const [a,b] of q)if(a in S)S[a]=a==="out"?b==="1":+b;
 const $=id=>document.getElementById(id);
 // 좌표는 이 함수 하나에서 나온다. 계산, 단면, 3D가 모두 이것을 쓴다.
 // 휠체어석의 눈을 원점으로, 바로 앞줄부터 i=1..rows. x는 눈에서 그 줄 관객 머리까지 수평 거리, f는 그 줄 바닥 높이(플랫폼 윗면이 0)
-for(const v of VENUES)if(!v.xy)v.xy=Array.from({length:v.rows},(_,k)=>{const j=k+1+(v.aisle&&k+1>v.aisle?1:0);return [v.edge+v.tread*(j-1),-(v.step+v.riser*(j-1))]});
+const genXY=v=>Array.from({length:v.rows},(_,k)=>{const j=k+1+(v.aisle&&k+1>v.aisle?1:0);return [v.edge+v.tread*(j-1),-(v.step+v.riser*(j-1))]});
+for(const v of VENUES)if(!v.xy)v.xy=genXY(v);
 const pos=(i,s=S)=>({x:s.back+V.xy[i-1][0],f:V.xy[i-1][1]});
 function lowest(n,o={}){const s={sitTop:P.sitTop,...S,...o};const eyeY=s.up+s.eye;let worst=-1e9,who=0;   // 바로 앞 n줄은 앉고 그 앞은 일어섬
   for(let i=1;i<=V.rows;i++){const {x,f}=pos(i,s),top=f+(i>n?s.st:s.sitTop);
@@ -235,8 +239,9 @@ function render(){const R=V.rows,L=lowest(S.n),sit=lowest(R),stand=lowest(0),nee
   section();update3d()}
 function setVenue(v,keep){V=v;if(!keep)Object.assign(S,{n:0,up:0,sh:V.sh,dist:V.dist,back:V.back});
   $("n").max=V.rows;$("dist").min=Math.max(8,V.dist-20);$("dist").max=V.dist+10;$("backf").hidden=!V.backMax;$("crowd").hidden=!V.rows;if(V.backMax){$("back").min=V.backMin;$("back").max=V.backMax}
-  $("vnote").textContent="3D 모형에서 휠체어석의 높이를 읽은 세 곳입니다. 올림픽홀과 뮤즈라이브는 모형이 공개되지 않았습니다.";build();render()}
+  $("vnote").textContent=V.ok?"3D 모형에서 휠체어석의 높이를 읽은 곳입니다.":V.custom?"현장에서 잰 치수를 넣으면 어느 공연장이든 같은 계산을 합니다.":"객석 단은 모형에서 읽었고 휠체어 위치는 가정입니다.";$("customf").hidden=!V.custom;if(V.custom)for(const k of ["tread","riser","step","rows"])$("c_"+k).value=V[k];build();render()}
 $("venue").innerHTML=VENUES.map(v=>`<option value="${v.id}">${v.name}</option>`).join("");$("venue").value=V.id;$("venue").onchange=e=>setVenue(VENUES.find(v=>v.id===e.target.value));
+for(const k of ["tread","riser","step","rows"])$("c_"+k).oninput=e=>{const x=+e.target.value;if(!(x>0))return;V[k]=k==="rows"?Math.min(24,Math.round(x)):x;V.xy=genXY(V);V.drop=V.step+V.riser*V.rows;S.n=Math.min(S.n,V.rows);setVenue(V,true)};
 for(const id of ["n","eye","st","up","sh","dist","back"])$(id).oninput=e=>{S[id]=+e.target.value;render()};
 $("b0").onclick=()=>{S.n=V.rows;render()};$("b1").onclick=()=>{S.n=0;render()};$("bv").onclick=()=>{S.out=true;look.yaw=look.pitch=0;render()};$("v0").onclick=()=>{S.out=false;look.yaw=look.pitch=0;render()};$("rs").onclick=()=>{look.yaw=look.pitch=0;look.fov=58;update3d()};
 let dragging=null;box.addEventListener("pointerdown",e=>{dragging=[e.clientX,e.clientY];box.classList.add("drag");box.setPointerCapture(e.pointerId)});
