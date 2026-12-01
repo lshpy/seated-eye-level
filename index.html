@@ -155,18 +155,19 @@ function build(){if(bowl){scene.remove(bowl);bowl.traverse(o=>{o.geometry&&o.geo
   else bowl.add(lathe([v2(RE,0),v2(RE,V.drop)],0x6f7c93));
   bowl.add(lathe([v2(RE,V.drop),v2(RE+depth,V.drop)],0x9a8f7a));          // 휠체어석 바닥
   if(V.rail){const m=new THREE.Mesh(new THREE.LatheGeometry([v2(RE+V.rail.off+.02,V.drop),v2(RE+V.rail.off+.02,V.drop+V.rail.top)],160),new THREE.MeshLambertMaterial({color:0xdfe7f0,transparent:true,opacity:.45,side:THREE.DoubleSide}));bowl.add(m)}
-  if(V.upper){bowl.add(lathe([v2(RE+depth,V.drop),v2(47.4,V.drop),v2(47.4,6.6)],0x8792a6));bowl.add(lathe(tier(48.6,7.0,10,.82,.40),0x5d6980));bowl.add(lathe([v2(56.8,11),v2(57.1,24)],0x39435a))}
-  else bowl.add(lathe([v2(RE+depth,V.drop),v2(RE+depth+.2,V.drop+12)],0x39435a));
+  const outer=new THREE.Group();bowl.add(outer);bowl.userData.outer=outer;   // 휠체어 자리 뒤쪽 구조물. 옆 위에서 볼 때는 가리지 않게 숨긴다
+  if(V.upper){outer.add(lathe([v2(RE+depth,V.drop),v2(47.4,V.drop),v2(47.4,6.6)],0x8792a6));outer.add(lathe(tier(48.6,7.0,10,.82,.40),0x5d6980));outer.add(lathe([v2(56.8,11),v2(57.1,24)],0x39435a))}
+  else outer.add(lathe([v2(RE+depth,V.drop),v2(RE+depth+.2,V.drop+12)],0x39435a));
   const fl=new THREE.Mesh(new THREE.CircleGeometry(Math.max(R0,1),96),mat(0x2b3550));fl.rotation.x=-Math.PI/2;fl.position.y=zmin;bowl.add(fl);
   scene.add(bowl)}
 const d=new THREE.Object3D(),look={yaw:0,pitch:0,fov:58};
-function update3d(){const baseY=V.drop+S.up,E=RE+S.back;wc.position.set(E,baseY-.05,0);
+function update3d(){const baseY=V.drop+S.up,E=RE+S.back;bowl.userData.outer.visible=!S.out;wc.position.set(E,baseY-.05,0);
   let idx=0;for(let i=1;i<=V.rows;i++){const p=pos(i),r=E-p.x,zf=V.drop+p.f,h=i>S.n?S.st:P.sitTop,b=h-HEAD;
     for(let j=0;j<seatsPerRow;j++,idx++){const a=(j-(seatsPerRow-1)/2)*pitch/r,x=r*Math.cos(a),z=r*Math.sin(a);d.rotation.y=-a;d.position.set(x,zf+b/2,z);d.scale.set(1,b,1);d.updateMatrix();im.setMatrixAt(idx,d.matrix);d.position.set(x,zf+h-HEAD/2,z);d.scale.set(1,1,1);d.updateMatrix();hm.setMatrixAt(idx,d.matrix)}}
   im.count=hm.count=idx;im.instanceMatrix.needsUpdate=true;hm.instanceMatrix.needsUpdate=true;
   const front=RE+V.back-V.dist,sx=front-P.stageR;stage.position.set(sx,S.sh/2,0);stage.scale.y=S.sh;perfs.forEach(m=>{m.position.x=E-S.dist-.22;m.position.y=S.sh+P.perf/2});screen.position.set(sx-P.stageR+1,S.sh+6,0);
   const rl=(E-S.dist)-front;runway.visible=rl>.5;runway.scale.x=Math.max(rl,.1)+1;runway.position.set(front+rl/2-.5,S.sh-.15,0);
-  let cp,tgt;if(S.out){tgt=new THREE.Vector3(E-3,baseY-.8,0);const rad=20,a0=2.45+look.yaw,e0=Math.max(.08,Math.min(1.35,.42+look.pitch));cp=new THREE.Vector3(tgt.x+rad*Math.cos(e0)*Math.cos(a0),tgt.y+rad*Math.sin(e0),tgt.z+rad*Math.cos(e0)*Math.sin(a0))}
+  let cp,tgt;if(S.out){tgt=new THREE.Vector3(E-3,baseY-.8,0);const rad=20,a0=2.45+look.yaw,e0=Math.max(.2,Math.min(1.35,.42+look.pitch));cp=new THREE.Vector3(tgt.x+rad*Math.cos(e0)*Math.cos(a0),tgt.y+rad*Math.sin(e0),tgt.z+rad*Math.cos(e0)*Math.sin(a0))}
   else{cp=new THREE.Vector3(E,baseY+S.eye,0);const t0=new THREE.Vector3(E-S.dist,S.sh+P.perf*.55,0).sub(cp);const y0=Math.atan2(t0.z,t0.x)+look.yaw,p0=Math.max(-1.2,Math.min(1.2,Math.atan2(t0.y,Math.hypot(t0.x,t0.z))+look.pitch));tgt=new THREE.Vector3(cp.x+Math.cos(p0)*Math.cos(y0),cp.y+Math.sin(p0),cp.z+Math.cos(p0)*Math.sin(y0))}
   cam.position.copy(cp);cam.lookAt(tgt);cam.fov=look.fov;
   const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();renderer.render(scene,cam);
