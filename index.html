@@ -33,164 +33,219 @@ svg{width:100%;height:auto;display:block}.note{color:var(--sub);font-size:13.5px
 footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 @media(max-width:860px){.grid,.steps{grid-template-columns:1fr !important}}
 @media print{header .asof,.grid,.wide,footer,#sheetcard button{display:none}body{background:#fff}#sheetcard{border:0}}
+
+header{padding:18px 20px 16px}header h1{font-size:26px;display:inline-block;margin-right:14px}header p{display:inline-block;font-size:16px;margin:0}
+main{padding:16px 16px 40px}
+.grid{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
+.side{position:sticky;top:12px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.big button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;color:var(--ink)}
+.big button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.stepper{display:flex;align-items:center;gap:10px}.stepper input{flex:1}.stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--navy)}
+details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}details.more summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--navy);margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}.tabs button{border:1px solid #e6e2d8;border-bottom:0;background:#ece8dd;border-radius:14px 14px 0 0;padding:12px 18px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;color:var(--sub)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy)}
+.panel{border-top-left-radius:0;margin-top:-1px}.panel[hidden]{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.viewbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+#view{aspect-ratio:16/9}
+@media(max-width:860px){.side{position:static}header p{display:block;margin-top:4px}}
+@media print{header,.grid,.tabs,footer,.panel:not(#p-sheet),#p-sheet button{display:none!important}#p-sheet{display:block!important;border:0;box-shadow:none}body{background:#fff}}
 </style></head><body>
-<header><div class="wrap"><h1>앉은 눈높이</h1><p>앞사람이 일어서도 휠체어석에서 무대가 보일까요? 공연 전에 미리 확인해 보세요.</p>
-<div class="asof">KSPO DOME 1층 객석의 줄 간격 0.84 m, 단 높이 0.20 m, 22줄은 한국체육산업개발㈜이 공개한 공연장 3D 모형(부재 100,162개)에서 읽은 값입니다. 휠체어석 위치와 무대 배치는 가정값이어서, 아래 숫자는 이 가정에서 나온 검토값입니다. 실제 안내 범위는 현장 치수와 공연별 무대 배치를 확인한 뒤 정해야 합니다.</div></div></header>
-<main><div class="wrap"><div class="steps"><div><b>1</b>앞 관객을 앉히거나 일으켜 보세요</div><div><b>2</b>눈높이와 단차, 무대를 바꿔 보세요</div><div><b>3</b>대안을 비교하고 점검표를 인쇄하세요</div></div><div class="grid">
+<header><div class="wrap"><h1>앉은 눈높이</h1><p>앞사람이 일어서면 휠체어석에서 무대가 보일까요?</p></div></header>
+<main><div class="wrap"><div class="grid">
 <div>
-  <div class="card" style="padding:14px 16px 16px">
-    <h2 id="vt" style="margin-bottom:10px">휠체어석에서 본 무대</h2>
-    <div class="bars">
-      <div class="seg" role="group" aria-label="앞 관객"><span>앞 관객</span><button class="chip" id="b0" type="button">모두 앉음</button><button class="chip" id="b1" type="button">모두 일어섬</button></div>
-      <div class="seg" role="group" aria-label="보는 위치"><span>보는 위치</span><button class="chip" id="v0" type="button">휠체어석 눈높이</button><button class="chip" id="bv" type="button">옆 위에서</button></div>
-      <button class="chip" id="rs" type="button">처음 방향으로</button>
-    </div>
-    <div id="view"><div class="cap" id="cap"></div><div class="hint">마우스로 끌면 둘러볼 수 있습니다 · 휠로 확대</div></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>공연자(키 1.7 m)</span><span><i style="background:#cfd6e4"></i>무대</span><span><i style="background:#9fd0ff"></i>스크린</span><span><i style="background:#3d5a80"></i>앞줄 관객(머리는 검은 공)</span><span><i style="background:#c0392b"></i>휠체어석</span></div>
+  <div class="card" style="padding:14px 16px 14px">
+    <div id="view"><div class="cap" id="cap"></div><div class="hint">끌어서 둘러보기 · 휠로 확대</div></div>
+    <div class="viewbar"><div class="seg" role="group" aria-label="보는 위치"><button class="chip" id="v0" type="button">휠체어석에서 보기</button><button class="chip" id="bv" type="button">옆 위에서 보기</button><button class="chip" id="rs" type="button">처음 방향</button></div>
+    <div class="legend" style="margin:0"><span><i style="background:#ffd166"></i>공연자</span><span><i style="background:#9fd0ff"></i>스크린</span><span><i style="background:#c0392b"></i>휠체어석</span></div></div>
+    <h2 id="vt" hidden></h2>
   </div>
-  <div class="card"><h2>옆에서 보면 이렇습니다</h2><div id="sec"></div><p class="note">빨간 점이 휠체어석의 눈, 점선이 앞 관객 머리 위로 지나가는 가장 낮은 시선입니다. 점선 아래는 보이지 않습니다. 주황색은 앉은 관객, 남색은 일어선 관객입니다.</p></div>
-</div>
-<div>
-  <div id="result"></div>
-  <div class="card"><h2>조건을 바꿔 보세요</h2><p class="lead">막대를 움직이면 화면과 결과가 바로 바뀝니다.</p>
-    <div class="field"><label for="n">바로 앞 몇 줄이 앉아 있나요? <b id="nv"></b></label><input type="range" id="n" min="0" max="22" step="1"><small>그보다 앞쪽 줄은 모두 일어선 것으로 봅니다.</small></div>
+  <div class="card"><h2>옆에서 보면</h2><div id="sec"></div><p class="note">빨간 점이 휠체어석의 눈이고, 점선 아래는 보이지 않습니다. 주황색은 앉은 관객, 남색은 일어선 관객입니다.</p></div>
+  <div class="card"><h2 style="margin-bottom:12px">조건 바꾸기</h2><div class="two">
     <div class="field"><label for="eye">휠체어에 앉은 눈높이 <b id="eyev"></b></label><input type="range" id="eye" min="1.05" max="1.35" step="0.05"></div>
+    <div class="field" id="backf"><label for="back">앞 끝에서 눈까지의 거리 <b id="backv"></b></label><input type="range" id="back" min="0.3" max="1.9" step="0.02"><small>휠체어 자리의 앞 끝에서 잰 거리입니다. 앞으로 당길수록 내려다보는 각도가 커집니다.</small></div>
+    <div class="field"><label for="up">휠체어 자리 높이기 <b id="upv"></b></label><input type="range" id="up" min="0" max="0.8" step="0.05"></div>
+    </div><details class="more"><summary>관객 키, 무대 높이, 공연자 거리도 바꾸기</summary><div class="two">
     <div class="field"><label for="st">일어선 관객의 키 <b id="stv"></b></label><input type="range" id="st" min="1.50" max="1.85" step="0.05"></div>
-    <div class="field"><label for="up">휠체어석 바닥과 바로 앞줄의 단차 <b id="upv"></b></label><input type="range" id="up" min="-0.15" max="0.8" step="0.05"></div>
     <div class="field"><label for="sh">무대 높이 <b id="shv"></b></label><input type="range" id="sh" min="1.2" max="2.4" step="0.1"></div>
     <div class="field"><label for="dist">공연자까지 거리 <b id="distv"></b></label><input type="range" id="dist" min="15" max="45" step="1"><small>35 m가 본무대 앞끝입니다. 줄이면 공연자가 돌출무대로 나옵니다.</small></div>
+    </div></details>
+    <button class="chip" id="reset" type="button" style="margin-top:6px">처음 조건으로</button>
   </div>
-</div></div></div>
-<div class="card wide"><h2>무엇을 바꾸면 보일까요?</h2><p class="lead">공연자 키의 90% 이상이 보이는 것을 목표로, 대안마다 필요한 크기와 부담을 나란히 놓았습니다.</p><div id="opts"></div><p class="note">시설을 바꾸는 안은 안전과 통로, 동반자석을 함께 검토해야 합니다. 이 표는 검토를 시작할 숫자를 줍니다.</p><p class="note">비율은 무대 앞끝 한 지점에 선 키 1.7 m 공연자의 세로 길이 가운데 보이는 부분입니다. 옆에서 본 단면(2차원) 계산이어서 옆 사람 머리 사이로 보이는 경우와 스크린은 넣지 않았습니다. 결과는 단차에 민감합니다. 위 조건에서 단차를 0.10 m로 낮추면 모두 앉아 있어도 가려집니다.</p>
-<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h2>언제 가려질까요?</h2><div id="scenes"></div><p class="note">공연 내내 가려지는 것이 아니어도, 관객이 일어서는 곡과 앙코르에서 가려질 수 있습니다. 장면은 예시이고 실제로는 주최 측이 공연 순서에 맞춰 넣습니다.</p></div>
-<div class="card"><h2>현장에서 무엇부터 재면 될까요?</h2><div id="prio"></div><p class="note">가정값을 하나씩 범위 안에서 바꿔, '앞 관객이 앉아 있을 때 보이는가'의 판정이 뒤바뀌는 가장 가까운 값을 찾았습니다. 지금 값에서 조금만 달라도 판정이 바뀌는 치수가 위에 옵니다.</p></div></div>
-<div class="card" id="sheetcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0">공연 전 시야 점검표</h2><button class="chip" type="button" onclick="print()">점검표 인쇄</button></div><div id="sheet"></div><p class="note">위에서 고른 조건이 그대로 들어갑니다. 출처가 '가정'인 값을 현장 치수로 바꾸면 결과가 확정됩니다.</p></div>
-<footer>자료: 공공데이터포털 한국체육산업개발㈜ 올림픽공원 공연장 실감형 콘텐츠(KSPO DOME 3D 모형, 2026-12-01 내려받음). 앉은 관객의 머리 높이 1.30 m, 공연자 키 1.70 m, 눈에서 무대 앞끝까지 35 m, 휠체어석 바닥이 맨 뒷줄보다 한 단(0.20 m) 높다는 것은 가정값입니다. 실제 공연의 무대·스크린 배치와 현장 치수로 확인해야 합니다. 2026년도 공공데이터 활용 경진대회 출품작 시연 페이지입니다.</footer>
+</div>
+<div class="side">
+  <div class="card"><div class="field" style="margin-bottom:6px"><label for="venue">공연장</label><select id="venue" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select><small id="vnote"></small></div></div>
+  <div class="card" id="crowd"><h2 style="margin-bottom:10px">앞 관객이</h2>
+    <div class="big"><button id="b0" type="button">모두 앉음</button><button id="b1" type="button">모두 일어섬</button></div>
+    <div class="field"><label for="n">바로 앞 몇 줄만 앉히기 <b id="nv"></b></label><div class="stepper"><button type="button" id="nm" aria-label="한 줄 줄이기">−</button><input type="range" id="n" min="0" max="22" step="1"><button type="button" id="np" aria-label="한 줄 늘리기">+</button></div><small>그보다 앞쪽 줄은 일어선 것으로 봅니다.</small></div>
+  </div>
+  <div id="result"></div>
+</div></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="opts">무엇을 바꾸면 보일까요</button><button role="tab" data-t="scenes">언제 가려질까요</button><button role="tab" data-t="prio">현장에서 무엇부터 잴까요</button><button role="tab" data-t="sheet">점검표</button><button role="tab" data-t="about">계산에 쓴 값</button></div>
+<div class="card panel" id="p-opts"><p class="lead">공연자 키의 90% 이상이 보이는 것을 목표로, 대안마다 필요한 크기와 부담을 나란히 놓았습니다. 앞 관객이 앉아 있을 때와 일어섰을 때를 나눠 봅니다.</p><div id="opts"></div><p class="note">시설을 바꾸는 안은 안전과 통로, 동반자석을 함께 검토해야 합니다.</p></div>
+<div class="card panel" id="p-scenes"><p class="lead">공연 내내 가려지는 것이 아니어도, 관객이 일어서는 곡과 앙코르에서 가려질 수 있습니다.</p><div id="scenes"></div><p class="note">장면은 예시이고 실제로는 주최 측이 공연 순서에 맞춰 넣습니다.</p></div>
+<div class="card panel" id="p-prio"><p class="lead">지금 값에서 조금만 달라도 목표 충족 여부가 뒤바뀌는 치수가 위에 옵니다.</p><div id="prio"></div><p class="note">값을 하나씩 범위 안에서 바꿔, 앞 관객이 앉아 있을 때 목표를 충족하는지가 뒤바뀌는 가장 가까운 값을 찾았습니다. 괄호 안은 그 값에서 보이는 비율입니다.</p></div>
+<div class="card panel" id="p-sheet"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0">공연 전 시야 점검표</h2><button class="chip" type="button" onclick="print()">인쇄하기</button></div><div id="sheet"></div><p class="note">위에서 고른 조건이 그대로 들어갑니다. 출처가 '가정'인 값은 현장 조건을 반영해 다시 계산할 수 있습니다.</p></div>
+<div class="card panel" id="p-about"><div id="about"></div><p>객석의 줄 간격과 단 높이, 줄 수는 한국체육산업개발㈜이 공공데이터포털에 공개한 올림픽공원 공연장 실감형 콘텐츠의 3D 모형(2026-12-01 내려받음)에서 읽었습니다.</p><p>휠체어에 앉은 눈높이, 앉은 관객의 머리 높이 1.30 m, 관객 머리가 등받이 0.30 m 앞에 있다는 것, 공연자 키 1.70 m, 무대 위치와 높이는 가정값입니다. 그래서 이 화면의 숫자는 검토값이고, 실제 안내 범위는 현장 치수와 공연별 무대 배치를 확인한 뒤 정해야 합니다.</p><p>비율은 한 지점에 선 키 1.7 m 공연자의 세로 길이 가운데 보이는 부분입니다. 옆에서 본 단면(2차원) 계산이어서 옆 사람 머리 사이로 보이는 경우, 난간, 스크린은 넣지 않았습니다. 목표는 90%로 두었습니다.</p></div>
+<footer>2026년도 공공데이터 활용 경진대회 출품작 시연 페이지입니다. 자료: 공공데이터포털 한국체육산업개발㈜ 올림픽공원 공연장 실감형 콘텐츠.</footer>
 </div></main>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-// ── 모형에서 읽은 값과 가정값 ──
-const M={tread:.84,riser:.20,rows:22,aisle:11,R:44.05,drop:4.8, upTread:.82,upRiser:.40,upRows:10,upR0:48.6,upZ0:7.0, sitTop:1.30, dist:35, perf:1.70, stageR:8};
-const S={n:0,eye:1.20,st:1.70,up:0,sh:1.8,dist:35,out:false};
-const ROWSEATS=93;   // 장애인석 앞(5~11구역) 한 줄의 좌석 수 추정: 구역당 292석÷22줄×7구역
-const TOTAL=14151;
-const q=new URLSearchParams(location.search);for(const [a,b] of q)if(a in S)S[a]=a==="out"?b==="1":+b;
+// ── 공연장별 값. 길이 m. '확인'은 모형에서 휠체어석 위치까지 읽은 곳, 나머지는 위치를 가정한 곳 ──
+// edge: 플랫폼 앞 끝에서 바로 앞줄 관객 머리까지(등받이까지 0.14 + 머리는 등받이 0.30 앞, 뒤쪽은 가정). back: 플랫폼 앞 끝에서 눈까지
+const VENUES=[
+ {id:"kspo",name:"KSPO DOME 1층 장애인석",tread:.84,riser:.20,step:.20,rows:21,aisle:10,drop:4.74,edge:.44,back:.92,backMin:.30,backMax:1.90,depth:2.11,dist:35,sh:1.8,upper:true,ok:true,
+  where:"1층 한 블록 맨 뒤의 플랫폼(깊이 2.1 m, 윗면 높이 4.74 m). 고정 의자 줄은 앞 끝에서 0.92 m",src:"3D 모형에서 플랫폼과 고정 의자를 찾아 좌석배치도(5~11구역 뒤 장애인석)와 대조"},
+ {id:"woori",name:"우리금융아트홀 1층 휠체어석",tread:.96,riser:.35,step:.33,rows:22,drop:5.93,edge:.30,back:.90,backMin:.30,backMax:3.0,depth:3.0,dist:22,sh:1.07,ok:true,
+  xy:Array.from({length:22},(_,k)=>k<8?[.30+.96*k,-(.33+.35*k)]:[.30+.96*7+1.6+.96*(k-8),Math.max(-5.93,-(3.80+.21*(k-8)))]),
+  where:"1층 22열 바로 뒤의 평평한 바닥(깊이 3.0 m, 22열 바닥보다 0.33 m 높음). 좌우 6칸씩 12석. 그 안에서 휠체어가 서는 위치는 모형에 없어 0.90 m로 가정",src:"3D 모형에서 바닥 높이를 읽고 좌석배치도의 휠체어석 표시와 대조"},
+ {id:"handball",name:"SK올림픽핸드볼경기장 2층 휠체어석",tread:.84,riser:.53,step:0,rows:0,drop:3.75,edge:0,back:.60,backMin:.30,backMax:3.0,depth:3.7,dist:30,sh:1.8,ok:true,rail:{top:1.16,off:0},
+  where:"2층 고정 스탠드 맨 앞의 평평한 띠(너비 3.7 m, 경기장 바닥보다 3.75 m 높음). 20석. 같은 높이의 앞줄은 없고 앞 끝에 높이 1.16 m 난간이 있음. 눈의 위치 0.60 m와 무대 거리 30 m는 가정",src:"3D 모형에서 띠와 난간 높이를 읽음. 위치는 도면 범례(장애인석 20석)와 예매처 좌석안내 그림에 따름"},
+];
+const P={sitTop:1.30,perf:1.70,stageR:8,goal:.9};
+const q=new URLSearchParams(location.search);
+let V=VENUES.find(v=>v.id===q.get("v"))||VENUES[0];
+const S={n:0,eye:1.20,st:1.70,up:0,sh:V.sh,dist:V.dist,back:V.back,out:false};
+for(const [a,b] of q)if(a in S)S[a]=a==="out"?b==="1":+b;
 const $=id=>document.getElementById(id);
 // 좌표는 이 함수 하나에서 나온다. 계산, 단면, 3D가 모두 이것을 쓴다.
-// 휠체어석의 눈을 원점으로, 바로 앞줄부터 i=1..22. 11번째와 12번째 줄 사이에 한 줄 폭의 통로가 있다(모형에서 읽음).
-const pos=i=>{const j=i+(i>M.aisle?1:0);return {x:M.tread*j,f:-M.riser*j}};
-const SPAN=M.rows+1, R0=M.R-M.tread*(SPAN+.5), Z0=M.drop-M.riser*SPAN;   // 객석 맨 앞 끝의 반지름과 바닥 높이
-// 높이는 휠체어석 바닥(올리기 전)을 0으로 둔다
-function lowest(n,o={}){const s={sitTop:M.sitTop,...S,...o};const eyeY=s.up+s.eye;let worst=-1e9,who=0;   // 바로 앞 n줄은 앉고 그 앞은 일어섬
-  for(let i=1;i<=M.rows;i++){const {x,f:floor}=pos(i),top=floor+(i>n?s.st:s.sitTop);
+// 휠체어석의 눈을 원점으로, 바로 앞줄부터 i=1..rows. x는 눈에서 그 줄 관객 머리까지 수평 거리, f는 그 줄 바닥 높이(플랫폼 윗면이 0)
+for(const v of VENUES)if(!v.xy)v.xy=Array.from({length:v.rows},(_,k)=>{const j=k+1+(v.aisle&&k+1>v.aisle?1:0);return [v.edge+v.tread*(j-1),-(v.step+v.riser*(j-1))]});
+const pos=(i,s=S)=>({x:s.back+V.xy[i-1][0],f:V.xy[i-1][1]});
+function lowest(n,o={}){const s={sitTop:P.sitTop,...S,...o};const eyeY=s.up+s.eye;let worst=-1e9,who=0;   // 바로 앞 n줄은 앉고 그 앞은 일어섬
+  for(let i=1;i<=V.rows;i++){const {x,f}=pos(i,s),top=f+(i>n?s.st:s.sitTop);
     const y=eyeY+(top-eyeY)*s.dist/x;if(y>worst){worst=y;who=i}}
-  return {low:worst+M.drop-s.sh,who}}       // 무대 바닥 기준
-const frac=low=>Math.max(0,Math.min(1,(M.perf-Math.max(low,0))/M.perf));
-function keepSeated(target,o={}){for(let n=0;n<=M.rows;n++)if(lowest(n,o).low<=target)return n;return null}
-function raiseNeeded(target){for(let u=0;u<=1.2001;u+=.05){if(lowest(0,{up:u}).low<=target)return Math.round(u*100)/100}return null}
+  if(V.rail){const y=eyeY+((s.railTop??V.rail.top)-eyeY)*s.dist/(s.back+V.rail.off);if(y>worst){worst=y;who=0}}   // 난간(앞 관객과 달리 늘 있음)
+  return {low:worst+V.drop-s.sh,who}}       // 무대 바닥에서 보이기 시작하는 높이
+const frac=low=>Math.max(0,Math.min(1,(P.perf-Math.max(low,0))/P.perf)), pct=low=>Math.round(frac(low)*100);
+const T=()=>P.perf*(1-P.goal);
+const keepSeated=(o={})=>{for(let n=0;n<=V.rows;n++)if(lowest(n,o).low<=T())return n;return null};
+const firstOk=(a,b,step,mk,n)=>{const k=Math.round((b-a)/step);for(let i=0;i<=k;i++){const v=a+(b-a)*i/k;if(lowest(n,mk(v)).low<=T())return v}return null};
 
 // ── 3D ──
 const box=$("view"),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c1220);scene.fog=new THREE.Fog(0x0c1220,60,150);
-const cam=new THREE.PerspectiveCamera(58,16/10,.1,400);
+const cam=new THREE.PerspectiveCamera(58,16/9,.1,400);
 scene.add(new THREE.HemisphereLight(0xffffff,0x2a3348,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(-20,60,30);scene.add(dl);
-function tier(r0,z0,n,tread,riser){const p=[new THREE.Vector2(r0-.01,z0-riser)];for(let i=0;i<n;i++){p.push(new THREE.Vector2(r0+i*tread,z0+i*riser));p.push(new THREE.Vector2(r0+(i+1)*tread,z0+i*riser))}return p}
+const tier=(r0,z0,n,tread,riser)=>{const p=[new THREE.Vector2(r0-.01,z0-riser)];for(let i=0;i<n;i++){p.push(new THREE.Vector2(r0+i*tread,z0+i*riser));p.push(new THREE.Vector2(r0+(i+1)*tread,z0+i*riser))}return p};
 const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,flatShading:true});
-scene.add(new THREE.Mesh(new THREE.LatheGeometry(tier(R0,Z0,SPAN,M.tread,M.riser),160),mat(0x6f7c93)));
-scene.add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(M.R-M.tread/2,M.drop),new THREE.Vector2(M.upR0-1.2,M.drop),new THREE.Vector2(M.upR0-1.2,M.upZ0-M.upRiser)],160),mat(0x8792a6)));
-scene.add(new THREE.Mesh(new THREE.LatheGeometry(tier(M.upR0,M.upZ0,M.upRows,M.upTread,M.upRiser),160),mat(0x5d6980)));
-scene.add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(M.upR0+M.upRows*M.upTread,M.upZ0+M.upRows*M.upRiser),new THREE.Vector2(M.upR0+M.upRows*M.upTread+.3,24)],160),mat(0x39435a)));
-const floor=new THREE.Mesh(new THREE.CircleGeometry(R0,96),mat(0x2b3550));floor.rotation.x=-Math.PI/2;scene.add(floor);
-const stage=new THREE.Mesh(new THREE.CylinderGeometry(M.stageR,M.stageR,1,64),mat(0xcfd6e4));scene.add(stage);
-const perfMat=new THREE.MeshLambertMaterial({color:0xffd166,emissive:0x664400});const perfs=[-2.2,0,2.2].map(z=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(.22,M.perf-.44,6,12),perfMat);m.position.z=z;scene.add(m);return m});
-const screen=new THREE.Mesh(new THREE.BoxGeometry(.3,5,9),new THREE.MeshBasicMaterial({color:0x9fd0ff}));scene.add(screen);
-// 앞줄 관객: 휠체어석(+x 방향) 앞의 부채꼴
-const seatsPerRow=31,pitch=.52,people=[],HEAD=.24;
-const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.26,1,.42),new THREE.MeshLambertMaterial({color:0xffffff}),M.rows*seatsPerRow);scene.add(im);
-const hm=new THREE.InstancedMesh(new THREE.SphereGeometry(HEAD/2,12,10),new THREE.MeshLambertMaterial({color:0x2b2118}),M.rows*seatsPerRow);scene.add(hm);
+const lathe=(pts,c)=>new THREE.Mesh(new THREE.LatheGeometry(pts,160),mat(c)), v2=(x,y)=>new THREE.Vector2(x,y);
+const seatsPerRow=31,pitch=.52,HEAD=.24,MAXP=24*seatsPerRow;
+const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.26,1,.42),new THREE.MeshLambertMaterial({color:0xffffff}),MAXP);scene.add(im);
+const hm=new THREE.InstancedMesh(new THREE.SphereGeometry(HEAD/2,12,10),new THREE.MeshLambertMaterial({color:0x2b2118}),MAXP);scene.add(hm);
 const cols=[0x3d5a80,0x98c1d9,0xe0fbfc,0xee6c4d,0x8d99ae,0xb5838d,0x6d6875,0x84a59d];
-let n=0;for(let i=1;i<=M.rows;i++)for(let j=0;j<seatsPerRow;j++){const q=pos(i),r=M.R-q.x,a=(j-(seatsPerRow-1)/2)*pitch/r;people.push({i,r,a,z:M.drop+q.f});im.setColorAt(n++,new THREE.Color(cols[(i*7+j*3)%cols.length]))}
+for(let k=0;k<MAXP;k++)im.setColorAt(k,new THREE.Color(cols[(Math.floor(k/seatsPerRow)*7+(k%seatsPerRow)*3)%cols.length]));
+const stage=new THREE.Mesh(new THREE.CylinderGeometry(P.stageR,P.stageR,1,64),mat(0xcfd6e4));scene.add(stage);
+const perfMat=new THREE.MeshLambertMaterial({color:0xffd166,emissive:0x664400});const perfs=[-2.2,0,2.2].map(z=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(.22,P.perf-.44,6,12),perfMat);m.position.z=z;scene.add(m);return m});
+const screen=new THREE.Mesh(new THREE.BoxGeometry(.3,5,9),new THREE.MeshBasicMaterial({color:0x9fd0ff}));scene.add(screen);
 const runway=new THREE.Mesh(new THREE.BoxGeometry(1,.3,6),mat(0xcfd6e4));scene.add(runway);
-const wc=new THREE.Mesh(new THREE.BoxGeometry(1.2,.12,1.6),mat(0xc0392b));scene.add(wc);
-const d=new THREE.Object3D();
-const look={yaw:0,pitch:0,fov:58};
-function update3d(){const baseY=M.drop+S.up;   // 휠체어석 바닥 높이
-  const R=M.R;wc.position.set(R,baseY-.06,0);
-  people.forEach((p,idx)=>{const h=p.i>S.n?S.st:M.sitTop,b=h-HEAD,x=p.r*Math.cos(p.a),z=p.r*Math.sin(p.a);d.rotation.y=-p.a;d.position.set(x,p.z+b/2,z);d.scale.set(1,b,1);d.updateMatrix();im.setMatrixAt(idx,d.matrix);d.position.set(x,p.z+h-HEAD/2,z);d.scale.set(1,1,1);d.updateMatrix();hm.setMatrixAt(idx,d.matrix)});im.instanceMatrix.needsUpdate=true;hm.instanceMatrix.needsUpdate=true;
-  const sx=R-M.dist-M.stageR;stage.position.set(sx,S.sh/2,0);stage.scale.y=S.sh;perfs.forEach(m=>{m.position.x=R-S.dist-.22;m.position.y=S.sh+M.perf/2});screen.position.set(sx-M.stageR+1,S.sh+6,0);const rl=M.dist-S.dist;runway.visible=rl>.5;runway.scale.x=Math.max(rl,.1)+1;runway.position.set(R-M.dist+rl/2-.5,S.sh-.15,0);
-  let pos,tgt;if(S.out){tgt=new THREE.Vector3(R-3,baseY-.8,0);const rad=20,a0=2.45+look.yaw,e0=Math.max(.08,Math.min(1.35,.42+look.pitch));pos=new THREE.Vector3(tgt.x+rad*Math.cos(e0)*Math.cos(a0),tgt.y+rad*Math.sin(e0),tgt.z+rad*Math.cos(e0)*Math.sin(a0))}
-  else{pos=new THREE.Vector3(R,baseY+S.eye,0);const t0=new THREE.Vector3(R-S.dist,S.sh+M.perf*.55,0).sub(pos);const y0=Math.atan2(t0.z,t0.x)+look.yaw,p0=Math.max(-1.2,Math.min(1.2,Math.atan2(t0.y,Math.hypot(t0.x,t0.z))+look.pitch));tgt=new THREE.Vector3(pos.x+Math.cos(p0)*Math.cos(y0),pos.y+Math.sin(p0),pos.z+Math.cos(p0)*Math.sin(y0))}
-  cam.position.copy(pos);cam.lookAt(tgt);cam.fov=look.fov;
+const wc=new THREE.Mesh(new THREE.BoxGeometry(1.0,.12,1.6),mat(0xc0392b));scene.add(wc);
+let bowl=null,RE=0;   // RE: 플랫폼 앞 끝의 반지름
+function build(){if(bowl){scene.remove(bowl);bowl.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+  bowl=new THREE.Group();const depth=V.depth||2.1,n=V.rows,far=n?V.xy[n-1][0]-V.edge:0;
+  RE=V.upper?41.74:Math.max(V.dist-V.back+P.stageR+2,far+V.tread+8);
+  let R0=RE,zmin=0;
+  if(n){const pts=[];for(let i=n;i>=1;i--){const rc=RE-(V.xy[i-1][0]-V.edge),z=V.drop+V.xy[i-1][1];pts.push(v2(rc-V.tread,z),v2(rc,z))}
+    R0=pts[0].x;zmin=Math.min(0,pts[0].y);pts.unshift(v2(R0-.01,zmin));pts.push(v2(RE,V.drop));bowl.add(lathe(pts,0x6f7c93))}
+  else bowl.add(lathe([v2(RE,0),v2(RE,V.drop)],0x6f7c93));
+  bowl.add(lathe([v2(RE,V.drop),v2(RE+depth,V.drop)],0x9a8f7a));          // 휠체어석 바닥
+  if(V.rail){const m=new THREE.Mesh(new THREE.LatheGeometry([v2(RE+V.rail.off+.02,V.drop),v2(RE+V.rail.off+.02,V.drop+V.rail.top)],160),new THREE.MeshLambertMaterial({color:0xdfe7f0,transparent:true,opacity:.45,side:THREE.DoubleSide}));bowl.add(m)}
+  if(V.upper){bowl.add(lathe([v2(RE+depth,V.drop),v2(47.4,V.drop),v2(47.4,6.6)],0x8792a6));bowl.add(lathe(tier(48.6,7.0,10,.82,.40),0x5d6980));bowl.add(lathe([v2(56.8,11),v2(57.1,24)],0x39435a))}
+  else bowl.add(lathe([v2(RE+depth,V.drop),v2(RE+depth+.2,V.drop+12)],0x39435a));
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(Math.max(R0,1),96),mat(0x2b3550));fl.rotation.x=-Math.PI/2;fl.position.y=zmin;bowl.add(fl);
+  scene.add(bowl)}
+const d=new THREE.Object3D(),look={yaw:0,pitch:0,fov:58};
+function update3d(){const baseY=V.drop+S.up,E=RE+S.back;wc.position.set(E,baseY-.05,0);
+  let idx=0;for(let i=1;i<=V.rows;i++){const p=pos(i),r=E-p.x,zf=V.drop+p.f,h=i>S.n?S.st:P.sitTop,b=h-HEAD;
+    for(let j=0;j<seatsPerRow;j++,idx++){const a=(j-(seatsPerRow-1)/2)*pitch/r,x=r*Math.cos(a),z=r*Math.sin(a);d.rotation.y=-a;d.position.set(x,zf+b/2,z);d.scale.set(1,b,1);d.updateMatrix();im.setMatrixAt(idx,d.matrix);d.position.set(x,zf+h-HEAD/2,z);d.scale.set(1,1,1);d.updateMatrix();hm.setMatrixAt(idx,d.matrix)}}
+  im.count=hm.count=idx;im.instanceMatrix.needsUpdate=true;hm.instanceMatrix.needsUpdate=true;
+  const front=RE+V.back-V.dist,sx=front-P.stageR;stage.position.set(sx,S.sh/2,0);stage.scale.y=S.sh;perfs.forEach(m=>{m.position.x=E-S.dist-.22;m.position.y=S.sh+P.perf/2});screen.position.set(sx-P.stageR+1,S.sh+6,0);
+  const rl=(E-S.dist)-front;runway.visible=rl>.5;runway.scale.x=Math.max(rl,.1)+1;runway.position.set(front+rl/2-.5,S.sh-.15,0);
+  let cp,tgt;if(S.out){tgt=new THREE.Vector3(E-3,baseY-.8,0);const rad=20,a0=2.45+look.yaw,e0=Math.max(.08,Math.min(1.35,.42+look.pitch));cp=new THREE.Vector3(tgt.x+rad*Math.cos(e0)*Math.cos(a0),tgt.y+rad*Math.sin(e0),tgt.z+rad*Math.cos(e0)*Math.sin(a0))}
+  else{cp=new THREE.Vector3(E,baseY+S.eye,0);const t0=new THREE.Vector3(E-S.dist,S.sh+P.perf*.55,0).sub(cp);const y0=Math.atan2(t0.z,t0.x)+look.yaw,p0=Math.max(-1.2,Math.min(1.2,Math.atan2(t0.y,Math.hypot(t0.x,t0.z))+look.pitch));tgt=new THREE.Vector3(cp.x+Math.cos(p0)*Math.cos(y0),cp.y+Math.sin(p0),cp.z+Math.cos(p0)*Math.sin(y0))}
+  cam.position.copy(cp);cam.lookAt(tgt);cam.fov=look.fov;
   const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();renderer.render(scene,cam);
-  $("cap").textContent=S.out?"빨간 판이 휠체어석, 그 앞이 1층 객석":"휠체어에 앉은 눈높이 "+S.eye.toFixed(2)+" m";$("vt").textContent=S.out?"옆 위에서 본 객석":"휠체어석에서 본 무대"}
+  $("cap").textContent=S.out?"빨간 판이 휠체어 자리, 그 앞이 객석":"휠체어에 앉은 눈높이 "+S.eye.toFixed(2)+" m"}
 // ── 단면 ──
-function section(){const W=760,H=300,sx=x=>40+x*(W-70)/(M.dist+7),sy=y=>170-y*24;const eyeY=S.up+S.eye;let h="";
-  h+=`<line x1="${sx(-.6)}" y1="${sy(S.up)}" x2="${sx(.4)}" y2="${sy(S.up)}" stroke="#c0392b" stroke-width="3"/>`;
-  for(let i=1;i<=M.rows;i++){const {x,f}=pos(i),top=f+(i>S.n?S.st:M.sitTop);
+function section(){const W=760,far=Math.max(V.dist,S.dist)+7,ky=Math.min(24,200/(V.drop+3)),sx=x=>40+x*(W-70)/far,sy=y=>12+(2.6-y)*ky,H=sy(-V.drop)+14;const eyeY=S.up+S.eye;let h="";
+  h+=`<line x1="${sx(S.back-(V.depth||2.1))}" y1="${sy(0)}" x2="${sx(S.back)}" y2="${sy(0)}" stroke="#9a8f7a" stroke-width="3"/><line x1="${sx(-.5)}" y1="${sy(S.up)}" x2="${sx(.5)}" y2="${sy(S.up)}" stroke="#c0392b" stroke-width="3"/>`;
+  let last=S.back;if(V.rail)h+=`<line x1="${sx(S.back+V.rail.off)}" y1="${sy(0)}" x2="${sx(S.back+V.rail.off)}" y2="${sy(V.rail.top)}" stroke="#7fa8c9" stroke-width="3"/>`;
+  for(let i=1;i<=V.rows;i++){const {x,f}=pos(i),top=f+(i>S.n?S.st:P.sitTop);last=x;
     h+=`<line x1="${sx(x-.42)}" y1="${sy(f)}" x2="${sx(x+.42)}" y2="${sy(f)}" stroke="#9aa4b2"/><line x1="${sx(x)}" y1="${sy(f)}" x2="${sx(x)}" y2="${sy(top)}" stroke="${i>S.n?'#1f3864':'#e09f3e'}" stroke-width="${i>S.n?4:3}" stroke-linecap="round"/>`}
-  const fl=-M.drop;h+=`<line x1="${sx(M.tread*(SPAN+.5))}" y1="${sy(fl)}" x2="${sx(M.dist+7)}" y2="${sy(fl)}" stroke="#9aa4b2"/>`;
-  h+=`<rect x="${sx(M.dist)}" y="${sy(fl+S.sh)}" width="${sx(M.dist+6)-sx(M.dist)}" height="${sy(fl)-sy(fl+S.sh)}" fill="#d5dbe3"/><text x="${sx(M.dist+3)}" y="${sy(fl+S.sh/2)+4}" font-size="12" text-anchor="middle" fill="#5a6675">무대</text>`;
-  h+=`<line x1="${sx(S.dist)}" y1="${sy(fl+S.sh)}" x2="${sx(M.dist)}" y2="${sy(fl+S.sh)}" stroke="#9aa4b2" stroke-width="3"/><line x1="${sx(S.dist)}" y1="${sy(fl+S.sh)}" x2="${sx(S.dist)}" y2="${sy(fl+S.sh+M.perf)}" stroke="#e09f3e" stroke-width="5" stroke-linecap="round"/>`;
-  const L=lowest(S.n),yv=fl+S.sh+L.low,ye=yv;
-  h+=`<line x1="${sx(0)}" y1="${sy(eyeY)}" x2="${sx(S.dist)}" y2="${Math.max(sy(ye),-20)}" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="1.6"/><circle cx="${sx(0)}" cy="${sy(eyeY)}" r="5" fill="#c0392b"/>`;
-  $("sec").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="객석 단면과 시선">${h}</svg>`}
+  const fl=-V.drop;h+=`<line x1="${sx(last+.5)}" y1="${sy(fl)}" x2="${sx(far)}" y2="${sy(fl)}" stroke="#9aa4b2"/>`;
+  h+=`<rect x="${sx(V.dist)}" y="${sy(fl+S.sh)}" width="${sx(V.dist+6)-sx(V.dist)}" height="${sy(fl)-sy(fl+S.sh)}" fill="#d5dbe3"/><text x="${sx(V.dist+3)}" y="${sy(fl+S.sh/2)+4}" font-size="12" text-anchor="middle" fill="#5a6675">무대</text>`;
+  h+=`<line x1="${sx(S.dist)}" y1="${sy(fl+S.sh)}" x2="${sx(V.dist)}" y2="${sy(fl+S.sh)}" stroke="#9aa4b2" stroke-width="3"/><line x1="${sx(S.dist)}" y1="${sy(fl+S.sh)}" x2="${sx(S.dist)}" y2="${sy(fl+S.sh+P.perf)}" stroke="#e09f3e" stroke-width="5" stroke-linecap="round"/>`;
+  const yv=fl+S.sh+lowest(S.n).low;
+  h+=`<line x1="${sx(0)}" y1="${sy(eyeY)}" x2="${sx(S.dist)}" y2="${Math.max(sy(yv),-20)}" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="1.6"/><circle cx="${sx(0)}" cy="${sy(eyeY)}" r="5" fill="#c0392b"/>`;
+  $("sec").innerHTML=`<svg viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="객석 단면과 시선">${h}</svg>`}
 // ── 결과 ──
-function render(){const L=lowest(S.n),f=frac(L.low),pct=Math.round(f*100);
-  const need=keepSeated(M.perf*.1),half=keepSeated(M.perf/2),rf=raiseNeeded(M.perf*.1),rh=raiseNeeded(M.perf/2),allSit=lowest(M.rows),allStand=lowest(0);
-  const seats=n=>`약 ${(n*ROWSEATS).toLocaleString()}석, 전체 ${TOTAL.toLocaleString()}석의 ${(n*ROWSEATS/TOTAL*100).toFixed(1)}%`;
-  const zone=need===null?`<div class="status no">앞사람이 모두 앉아 있어도 가려집니다<small>앉은 앞사람의 머리(바닥에서 ${M.sitTop.toFixed(2)} m)가 눈보다 높습니다. 착석 구역으로는 해결되지 않고 휠체어석 바닥을 ${rf===null?"1.2 m 넘게":rf.toFixed(2)+" m"} 올려야 합니다.</small></div>`
-    :need===0?`<div class="status ok">앞사람이 일어서도 보입니다<small>이 조건에서는 앞 관객이 모두 일어서도 공연자 키의 90% 이상이 보입니다.</small></div>`
-    :`<div class="status ok">바로 앞 ${need}줄만 앉아 있으면 보입니다<small>바로 앞 ${need}줄(${seats(need)})만 앉아 있으면, 그 앞이 모두 일어서도 공연자 키의 90% 이상이 보입니다. ${need+1}번째 줄부터는 일어서도 시선을 가리지 않습니다. 휠체어석 위치를 가정한 계산이어서, 실제 범위는 현장 치수를 확인한 뒤 정합니다.</small></div>`;
-  const who=S.n===0?"앞 관객이 모두 일어선 경우":S.n>=M.rows?"앞 관객이 모두 앉은 경우":`바로 앞 ${S.n}줄이 앉고 그 앞은 일어선 경우`;
-  const now=`<div class="card" style="margin-bottom:14px"><h2>지금 화면: ${who}</h2><div style="font-size:15px">공연자 키(1.7 m) 가운데 <b>${pct}%</b>가 보입니다. ${L.low<=0?"무대 바닥까지 보입니다.":L.low>20?"시선이 무대 위로 벗어납니다.":`무대 바닥에서 ${L.low.toFixed(1)} m 위부터 보입니다.`}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
-  $("result").innerHTML=zone+now;
-  const eyes=[1.05,1.10,1.15,1.20,1.25,1.30,1.35];
-  const E0=1.05,E1=1.35,ok=(fn)=>eyes.filter(e=>fn(e));
-  const span=a=>a.length===eyes.length?"범위 전체에서 충족":a.length===0?"범위 전체에서 미충족":`${a[0].toFixed(2)} m 이상에서만 충족`;
-  const seatOk=need===null?[]:ok(e=>lowest(need,{eye:e}).low<=M.perf*.1);
-  const rAll=(()=>{for(let u=0;u<=1.2001;u+=.05)if(lowest(0,{up:u,eye:E0}).low<=M.perf*.1)return Math.round(u*100)/100;return null})();
-  const shNeed=allStand.low>M.perf*.1?S.sh+allStand.low-M.perf*.1:S.sh;
-  $("opts").innerHTML=`<table><tr><th>검토 대안</th><th>공연자 키의 90% 이상이 보이려면</th><th>눈높이 ${E0.toFixed(2)}~${E1.toFixed(2)} m에서</th><th>운영 부담</th></tr>
-  <tr><td>앞쪽 관객의 착석 협조</td><td>${need===null?"앉아 있어도 가려짐":need===0?"필요 없음":`바로 앞 ${need}줄 (${seats(need)})`}</td><td>${span(seatOk)}</td><td>강제할 수 없음. 안내 방송과 안내요원 범위를 정해야 함</td></tr>
-  <tr><td>휠체어 관람 위치를 높이기</td><td>${rf===null?"1.2 m로도 부족":`지금보다 ${rf.toFixed(2)} m`}</td><td>${rAll===null?"1.2 m로도 부족":`${rAll.toFixed(2)} m면 범위 전체에서 충족`}</td><td>경사로, 난간, 동반자석, 뒷사람 시야 검토</td></tr>
-  <tr><td>무대 높이 변경</td><td>${shNeed>6?`해결되지 않음 (계산상 ${shNeed.toFixed(0)} m 필요)`:`${shNeed.toFixed(1)} m`}</td><td>${shNeed>6?"범위 전체에서 미충족":"눈높이마다 다름"}</td><td>공연마다 주최 측과 협의</td></tr>
-  <tr><td>조건 유지</td><td colspan="3">모두 앉음: 공연자 키의 ${Math.round(frac(allSit.low)*100)}% / 모두 일어섬: ${Math.round(frac(allStand.low)*100)}%</td></tr></table>
-  <h2 style="margin:16px 0 8px">눈높이마다 필요한 착석 구역</h2><table><tr><th>휠체어에 앉은 눈높이</th>${eyes.map(e=>`<th style="text-align:center">${e.toFixed(2)}</th>`).join("")}</tr>
-  <tr><td>필요한 줄 수</td>${eyes.map(e=>{const k=keepSeated(M.perf*.1,{eye:e});return `<td style="text-align:center;${k===null?'background:var(--warnbg);color:var(--warn)':''}">${k===null?"불가":k}</td>`}).join("")}</tr></table>
-  <p class="note">'불가'는 앞 관객이 모두 앉아 있어도 가려진다는 뜻입니다. 눈높이가 낮은 관객에게는 착석 협조만으로 부족합니다.</p>`;
-  const RUN=28,k35=keepSeated(M.perf*.1,{dist:35})||0;
-  const SC=[["본공연","앞 관객 착석, 공연자는 본무대",{n:M.rows,dist:35}],["기립 유도곡","앞 관객 기립, 본무대",{n:0,dist:35}],["앙코르","앞 관객 기립, 공연자가 돌출무대("+RUN+" m)로 나옴",{n:0,dist:RUN}],["앙코르, 착석 협조","바로 앞 "+k35+"줄만 착석, 돌출무대("+RUN+" m)",{n:k35,dist:RUN}]];
-  $("scenes").innerHTML=`<table><tr><th>장면</th><th>조건</th><th>공연자 키 가운데 보이는 비율</th><th></th></tr>${SC.map((c,k)=>{const v=Math.round(frac(lowest(c[2].n,c[2]).low)*100);return `<tr><td>${c[0]}</td><td>${c[1]}</td><td style="${v<50?'background:var(--warnbg);color:var(--warn)':''}"><b>${v}%</b></td><td><button class="chip" type="button" data-sc="${k}" style="padding:4px 10px;font-size:13px">화면에 적용</button></td></tr>`}).join("")}</table>`;
+const m2=v=>v.toFixed(2)+" m";
+function render(){const R=V.rows,L=lowest(S.n),sit=lowest(R),stand=lowest(0),need=keepSeated(),sitOk=sit.low<=T(),g=Math.round(P.goal*100);
+  const more=u=>S.up>0?` (지금 위치에서 ${m2(Math.max(0,u-S.up))} 더)`:"";
+  const upSit=firstOk(0,1.2,.05,v=>({up:v}),R),upAll=firstOk(0,1.2,.05,v=>({up:v}),0);
+  const bSit=V.backMax?(()=>{let best=null;for(let b=V.backMin;b<=V.backMax+1e-9;b+=.02)if(lowest(R,{back:b}).low<=T())best=b;return best})():null;
+  const kFront=V.backMax?keepSeated({back:V.backMin}):null;
+  const railMax=V.rail?(()=>{for(let v=V.rail.top;v>=.3;v-=.02)if(lowest(R,{railTop:v}).low<=T())return v;return null})():null;
+  const zone=R===0?`<div class="status ${sitOk?'ok':'no'}">난간 위로 공연자 키의 ${pct(sit.low)}%가 보입니다<small>같은 높이의 앞줄이 없어 앞 관객이 일어서도 달라지지 않습니다. 난간 꼭대기(${m2(V.rail.top)})보다 아래로 지나는 시선은 난간을 통해야 합니다. 난간이 맑고 투명하면 가리지 않고, 흐리거나 불투명하면 그만큼 가립니다.${railMax!==null&&railMax<V.rail.top?` 난간 꼭대기가 ${m2(railMax)} 이하이면 난간 위로 ${g}% 이상 보입니다.`:""}</small></div>`:!sitOk?`<div class="status no">앞 관객이 모두 앉아 있어도 목표에 못 미칩니다<small>공연자 키의 ${pct(sit.low)}%만 보입니다(목표 ${g}%). 앞 관객이 일어서면 ${pct(stand.low)}%입니다.${(()=>{const a=[];if(bSit!==null)a.push(`앞 끝에서 ${m2(bSit)} 안쪽으로 당겨 앉으면`);if(upSit!==null)a.push(`자리를 기본 높이보다 ${m2(upSit)} 높이면`);return a.length?" "+a.join(", 또는 ")+` 앉은 관객 너머로 ${g}% 이상 보입니다.`:""})()}</small></div>`
+    :need===0?`<div class="status ok">앞 관객이 일어서도 보입니다<small>이 조건에서는 앞 관객이 모두 일어서도 공연자 키의 ${g}% 이상이 보입니다.</small></div>`
+    :`<div class="status ok">바로 앞 ${need}줄이 앉아 있으면 보입니다<small>모두 앉으면 공연자 키의 ${pct(sit.low)}%, 모두 일어서면 ${pct(stand.low)}%가 보입니다. 바로 앞 ${need}줄이 앉아 있으면 그 앞이 일어서도 ${g}% 이상 보입니다.</small></div>`;
+  const who=R===0?"난간 위로 보이는 범위":S.n===0?"앞 관객이 모두 일어선 경우":S.n>=R?"앞 관객이 모두 앉은 경우":`바로 앞 ${S.n}줄이 앉고 그 앞은 일어선 경우`;
+  $("result").innerHTML=zone+`<div class="card" style="margin-bottom:14px"><h2>지금 화면: ${who}</h2><div style="font-size:15px">공연자 키(1.7 m) 가운데 <b>${pct(L.low)}%</b>가 보입니다. ${L.low<=0?"무대 바닥까지 보입니다.":L.low>20?"시선이 무대 위로 벗어납니다.":`무대 바닥에서 ${L.low.toFixed(1)} m 위부터 보입니다.`}</div><div class="bar"><i style="width:${pct(L.low)}%"></i></div></div>`;
+  const shFor=l=>l.low<=T()?"지금 높이로 충족":(S.sh+l.low-T()>6?`해결되지 않음 (계산상 ${(S.sh+l.low-T()).toFixed(0)} m)`:`${(S.sh+l.low-T()).toFixed(1)} m 이상`);
+  const upTxt=u=>u===null?"1.2 m로도 미달":u===0?"지금 높이로 충족":`기본 높이보다 ${m2(u)}${more(u)}`;
+  const eyes=[1.05,1.10,1.15,1.20,1.25,1.30,1.35],warn='background:var(--warnbg);color:var(--warn)';
+  $("opts").innerHTML=`<table><tr><th>검토 대안</th><th>앞 관객이 앉아 있을 때 ${g}% 이상 보이려면</th><th>앞 관객이 모두 일어서도 ${g}% 이상 보이려면</th><th>운영 부담과 확인할 것</th></tr>
+  <tr><td>지금 그대로</td><td>${sitOk?"충족":"미달"} (보이는 비율 ${pct(sit.low)}%)</td><td>${stand.low<=T()?"충족":"미달"} (${pct(stand.low)}%)</td><td></td></tr>
+  ${V.rail?`<tr><td>난간을 낮추거나 눈높이 구간을 투명하게</td><td colspan="2">${railMax===null?"0.3 m로 낮춰도 미달":railMax>=V.rail.top?"지금 높이로 충족":`난간 꼭대기 ${m2(railMax)} 이하, 또는 그 위 구간을 투명한 재질로`}</td><td>추락 방지 기준, 음향에 견디는 재질, 청소·교체 주기</td></tr>`:""}
+  ${R===0?"":`<tr><td>앞쪽 관객의 착석 협조</td><td>해당 없음</td><td>${need===null?`착석만으로는 미달 (모두 앉아도 ${pct(sit.low)}%)`:need===0?"필요 없음":`바로 앞 ${need}줄 착석`}</td><td>강제할 수 없음. 안내 방송과 안내요원 범위를 정해야 함</td></tr>`}
+  ${V.backMax?`<tr><td>자리 앞쪽에 앉기</td><td>${bSit===null?`앞 끝(${m2(V.backMin)})에서도 미달`:bSit>=V.backMax-1e-9?"어디에 앉아도 충족":`눈이 앞 끝에서 ${m2(bSit)} 이내`}</td><td>${R===0?(lowest(0,{back:V.backMin}).low<=T()?"앞 끝에 앉으면 충족":"앞 끝에서도 미달"):kFront===null?"앞 끝에 앉아도 착석 협조로는 미달":kFront===0?"앞 끝에 앉으면 충족":`앞 끝(${m2(V.backMin)})에 앉고 바로 앞 ${kFront}줄 착석`}</td><td>고정 의자 위치, 앞 난간과의 간격, 뒤 통로 폭</td></tr>`:""}
+  <tr><td>휠체어 자리를 높이기</td><td>${upTxt(upSit)}</td><td>${upTxt(upAll)}</td><td>경사로, 난간, 동반자석, 뒷사람 시야. 계산만으로 설치 높이를 정할 수 없음</td></tr>
+  <tr><td>무대 높이 변경</td><td>${shFor(sit)}</td><td>${shFor(stand)}</td><td>공연마다 주최 측과 협의</td></tr></table>
+  <h2 style="margin:16px 0 8px">눈높이에 따라</h2><table><tr><th>휠체어에 앉은 눈높이 (m)</th>${eyes.map(e=>`<th style="text-align:center">${e.toFixed(2)}</th>`).join("")}</tr>
+  <tr><td>모두 앉았을 때 보이는 비율</td>${eyes.map(e=>{const v=pct(lowest(R,{eye:e}).low);return `<td style="text-align:center;${v<g?warn:''}">${v}%</td>`}).join("")}</tr>
+  <tr><td>일어서도 보이려면 앉아 있어야 하는 줄</td>${eyes.map(e=>{const k=keepSeated({eye:e});return `<td style="text-align:center;${k===null?warn:''}">${k===null?"미달":k}</td>`}).join("")}</tr></table>
+  <p class="note">'미달'은 앞 관객이 모두 앉아 있어도 목표 ${g}%에 못 미친다는 뜻입니다. 전혀 보이지 않는다는 뜻은 아닙니다.</p>`;
+  const RUN=V.dist-7,SC=[["본공연","앞 관객 착석, 공연자는 본무대",{n:R,dist:V.dist}],["기립 유도곡","앞 관객 기립, 본무대",{n:0,dist:V.dist}],["앙코르","앞 관객 기립, 공연자가 돌출무대("+RUN+" m)로 나옴",{n:0,dist:RUN}],["앙코르, 착석 협조","바로 앞 4줄만 착석, 돌출무대("+RUN+" m)",{n:Math.min(4,R),dist:RUN}]];
+  $("scenes").innerHTML=`<table><tr><th>장면</th><th>조건</th><th>공연자 키 가운데 보이는 비율</th><th></th></tr>${SC.map((c,k)=>{const v=pct(lowest(c[2].n,c[2]).low);return `<tr><td>${c[0]}</td><td>${c[1]}</td><td style="${v<50?warn:''}"><b>${v}%</b></td><td><button class="chip" type="button" data-sc="${k}" style="padding:4px 10px;font-size:13px">화면에 적용</button></td></tr>`}).join("")}</table>`;
   $("scenes").querySelectorAll("button").forEach(b=>b.onclick=()=>{Object.assign(S,SC[+b.dataset.sc][2]);render()});
-  // 실측 우선순위: 가정값을 범위 안에서 바꿨을 때 판정이 달라지는 항목부터
-  const now0=keepSeated(M.perf*.1)===null;
-  const blocked=o=>keepSeated(M.perf*.1,o)===null, judge=o=>{const k=keepSeated(M.perf*.1,o);return k===null?"앉아 있어도 가려짐":k===0?"착석 협조 불필요":`앞 ${k}줄 착석 필요`};
-  const PR=[["휠체어석과 바로 앞줄 바닥의 높이 차",M.riser+S.up,.10,.30,.01,2,v=>({up:v-M.riser})],["앉은 앞 관객의 머리 높이",M.sitTop,1.25,1.35,.01,2,v=>({sitTop:v})],["공연자까지 거리",S.dist,25,45,1,0,v=>({dist:v})],["무대 높이",S.sh,1.2,2.4,.1,1,v=>({sh:v})]]
-    .map(([name,cur,a,b,step,dg,mk])=>{const now=blocked(mk(cur));let best=null;for(let v=a;v<=b+1e-9;v+=step)if(blocked(mk(v))!==now&&(best===null||Math.abs(v-cur)<Math.abs(best-cur)))best=v;
-      return {name,cur:cur.toFixed(dg)+" m",range:`${a.toFixed(dg)} ~ ${b.toFixed(dg)} m`,res:`${judge(mk(a))} ~ ${judge(mk(b))}`,at:best===null?null:best.toFixed(dg)+" m",d:best===null?9:Math.abs(best-cur)/(b-a)}}).sort((x,y)=>x.d-y.d);
-  $("prio").innerHTML=`<table><tr><th>순서</th><th>현장에서 잴 것</th><th>지금 값</th><th>바꿔 본 범위</th><th>판정이 뒤바뀌는 값</th></tr>${PR.map((r,k)=>`<tr><td>${k+1}</td><td>${r.name}</td><td>${r.cur}</td><td>${r.range}</td><td style="${k===0&&r.at?'background:var(--warnbg);color:var(--warn);font-weight:600':''}">${r.at?`${r.at}부터 ${now0?"보임":"가려짐"}`:"범위 안에서 바뀌지 않음"}</td></tr>`).join("")}</table>`;
-  const today=new Date().toISOString().slice(0,10),row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  // 실측 순서: 값을 하나씩 범위 안에서 바꿔, '앞 관객이 앉아 있을 때 목표 충족 여부'가 뒤바뀌는 가장 가까운 값을 찾는다
+  const okAt=o=>lowest(R,o).low<=T(),step0=V.step+S.up;
+  const PR=[...(V.backMax?[["앞 끝에서 눈까지의 거리",S.back,V.backMin,V.backMax,.02,2,v=>({back:v})]]:[]),...(R?[["휠체어 자리와 바로 앞줄 바닥의 높이 차",step0,Math.max(0,step0-.10),step0+.10,.01,2,v=>({up:v-V.step})]]:[]),...(V.rail?[["난간 꼭대기 높이",V.rail.top,.90,1.30,.01,2,v=>({railTop:v})]]:[]),["앉은 앞 관객의 머리 높이",P.sitTop,1.20,1.40,.01,2,v=>({sitTop:v})],["공연자까지 거리",S.dist,S.dist-10,S.dist+10,1,0,v=>({dist:v})],["무대 높이",S.sh,1.2,2.4,.1,1,v=>({sh:v})]]
+    .map(([name,cur,a,b,step,dg,mk])=>{let best=null;const k=Math.round((b-a)/step);for(let i=0;i<=k;i++){const v=a+(b-a)*i/k;if(okAt(mk(v))!==sitOk&&(best===null||Math.abs(v-cur)<Math.abs(best-cur)))best=v}
+      return {name,cur:cur.toFixed(dg)+" m",range:`${a.toFixed(dg)} ~ ${b.toFixed(dg)} m`,at:best===null?null:`${best.toFixed(dg)} m에서 ${sitOk?"미달":"충족"} (보이는 비율 ${pct(lowest(R,mk(best)).low)}%)`,d:best===null?9:Math.abs(best-cur)/(b-a)}}).sort((x,y)=>x.d-y.d);
+  $("prio").innerHTML=`<table><tr><th>순서</th><th>현장에서 잴 것</th><th>지금 값</th><th>바꿔 본 범위</th><th>목표 ${g}% 판정이 뒤바뀌는 가장 가까운 값</th></tr>${PR.map((r,k)=>`<tr><td>${k+1}</td><td>${r.name}</td><td>${r.cur}</td><td>${r.range}</td><td style="${k===0&&r.at?warn+';font-weight:600':''}">${r.at||"범위 안에서 바뀌지 않음"}</td></tr>`).join("")}</table>`;
+  const today=new Date().toISOString().slice(0,10),row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`,src=V.ok?"모형에서 읽음":"가정 → 현장 확인 필요";
   $("sheet").innerHTML=`<table><tr><th>항목</th><th>값</th><th>출처</th></tr>
-  ${row("공연명 / 공연일","","주최 측 기입")}${row("점검한 관람 위치","KSPO DOME 1층 객석 뒤 휠체어석","가정 (현장 확인 필요)")}
-  ${row("1층 줄 간격, 단 높이, 줄 수",`${M.tread} m, ${M.riser.toFixed(2)} m, ${M.rows}줄`,"모형 추출")}
-  ${row("휠체어석 바닥과 바로 앞줄의 단차",`${(M.riser+S.up).toFixed(2)} m`,"가정 → 현장 실측 필요")}
-  ${row("눈에서 무대 앞끝까지 거리, 무대 높이",`${S.dist} m, ${S.sh.toFixed(1)} m`,"가정 → 공연별 무대 배치로 바꿈")}
-  ${row("휠체어에 앉은 눈높이, 일어선 관객의 키",`${S.eye.toFixed(2)} m, ${S.st.toFixed(2)} m`,"가정")}
-  ${row("모두 앉음 / 모두 일어섬",`공연자 키의 ${Math.round(frac(allSit.low)*100)}% / ${Math.round(frac(allStand.low)*100)}%`,"계산")}
-  ${row("착석 협조가 필요한 범위",need===null?"앉아 있어도 가려짐":need===0?"필요 없음":`바로 앞 ${need}줄 (눈높이 ${E0.toFixed(2)}~${E1.toFixed(2)} m: ${span(seatOk)})`,"계산")}
-  ${row("관람 위치를 높일 때 필요한 높이",rf===null?"1.2 m로도 부족":`${rf.toFixed(2)} m (눈높이 범위 전체: ${rAll===null?"1.2 m로도 부족":rAll.toFixed(2)+" m"})`,"계산")}
-  ${row("현장에서 확인할 치수","휠체어석과 앞줄 바닥의 높이 차, 앞줄까지 수평 거리, 난간 높이, 무대 위치와 높이","")}
+  ${row("공연명 / 공연일","","주최 측 기입")}${row("점검한 관람 위치",V.name+". "+V.where,V.src)}
+  ${row("앞 객석의 줄 간격, 단 높이, 줄 수",R?`${V.tread} m, ${m2(V.riser)}, ${V.rows}줄`:`같은 높이의 앞줄 없음. 앞 끝 난간 높이 ${m2(V.rail.top)}`,"모형에서 읽음")}
+  ${R?row("휠체어 자리와 바로 앞줄 바닥의 높이 차",m2(V.step+S.up),S.up?"기본 "+m2(V.step)+"에서 바꿈":src):""}
+  ${row(R?"눈에서 바로 앞줄 관객 머리까지 거리":"눈에서 난간까지 거리",m2(S.back+V.edge),R?"눈의 위치와 머리 위치(등받이 0.30 m 앞)는 가정":"눈의 위치는 가정")}
+  ${row("공연자까지 거리, 무대 높이",`${S.dist} m, ${S.sh.toFixed(1)} m`,"가정 → 공연별 무대 배치로 바꿈")}
+  ${row("휠체어에 앉은 눈높이, 앉은 관객 머리 높이, 일어선 관객의 키",`${m2(S.eye)}, ${m2(P.sitTop)}, ${m2(S.st)}`,"가정")}
+  ${row("모두 앉음 / 모두 일어섬",`공연자 키의 ${pct(sit.low)}% / ${pct(stand.low)}% (목표 ${g}%)`,"계산")}
+  ${row("착석 협조가 필요한 범위",need===null?"착석만으로는 목표 미달":need===0?"필요 없음":`바로 앞 ${need}줄`,"계산")}
+  ${row("자리를 높일 때 필요한 높이",`앉은 관객 너머: ${upTxt(upSit)} / 일어선 관객 너머: ${upTxt(upAll)}`,"계산")}
+  ${row("현장에서 확인할 치수","휠체어 자리와 앞줄 바닥의 높이 차, 앞줄까지 수평 거리, 난간 높이, 무대 위치와 높이","")}
   ${row("확인","시설 담당자:　　　　　　　주최 측:　　　　　　　","점검일 "+today)}</table>`;
-  for(const [id,v,u] of [["n",S.n,"줄"],["eye",S.eye.toFixed(2)," m"],["st",S.st.toFixed(2)," m"],["up",(M.riser+S.up).toFixed(2)+" m"+(S.up?` (${S.up>0?"+":""}${S.up.toFixed(2)})`:" (가정)"),""],["sh",S.sh.toFixed(1)," m"],["dist",S.dist," m"]]){$(id).value=S[id];$(id+"v").textContent=v+u}
-  $("b0").setAttribute("aria-pressed",S.n>=M.rows);$("b1").setAttribute("aria-pressed",S.n===0);$("bv").setAttribute("aria-pressed",S.out);$("v0").setAttribute("aria-pressed",!S.out);
-  document.body.dataset.low=L.low.toFixed(3);document.body.dataset.keep=need;document.body.dataset.raise=rf;
+  $("about").innerHTML=`<p><b>${V.name}</b>: ${V.where}. ${V.src}.</p>`;
+  for(const [id,v] of [["n",S.n+"줄"],["eye",m2(S.eye)],["st",m2(S.st)],["up",S.up?"+"+m2(S.up):"그대로"],["sh",S.sh.toFixed(1)+" m"],["dist",S.dist+" m"],["back",m2(S.back)]]){$(id).value=S[id];$(id+"v").textContent=v}
+  $("b0").setAttribute("aria-pressed",S.n>=R);$("b1").setAttribute("aria-pressed",S.n===0);$("bv").setAttribute("aria-pressed",S.out);$("v0").setAttribute("aria-pressed",!S.out);
+  document.body.dataset.low=L.low.toFixed(3);document.body.dataset.keep=need;document.body.dataset.raise=upAll;
   section();update3d()}
-for(const id of ["n","eye","st","up","sh","dist"])$(id).oninput=e=>{S[id]=+e.target.value;render()};
-$("b0").onclick=()=>{S.n=M.rows;render()};$("b1").onclick=()=>{S.n=0;render()};$("bv").onclick=()=>{S.out=true;look.yaw=look.pitch=0;render()};$("v0").onclick=()=>{S.out=false;look.yaw=look.pitch=0;render()};$("rs").onclick=()=>{look.yaw=look.pitch=0;look.fov=58;update3d()};
+function setVenue(v,keep){V=v;if(!keep)Object.assign(S,{n:0,up:0,sh:V.sh,dist:V.dist,back:V.back});
+  $("n").max=V.rows;$("dist").min=Math.max(8,V.dist-20);$("dist").max=V.dist+10;$("backf").hidden=!V.backMax;$("crowd").hidden=!V.rows;if(V.backMax){$("back").min=V.backMin;$("back").max=V.backMax}
+  $("vnote").textContent="3D 모형에서 휠체어석의 높이를 읽은 세 곳입니다. 올림픽홀과 뮤즈라이브는 모형이 공개되지 않았습니다.";build();render()}
+$("venue").innerHTML=VENUES.map(v=>`<option value="${v.id}">${v.name}</option>`).join("");$("venue").value=V.id;$("venue").onchange=e=>setVenue(VENUES.find(v=>v.id===e.target.value));
+for(const id of ["n","eye","st","up","sh","dist","back"])$(id).oninput=e=>{S[id]=+e.target.value;render()};
+$("b0").onclick=()=>{S.n=V.rows;render()};$("b1").onclick=()=>{S.n=0;render()};$("bv").onclick=()=>{S.out=true;look.yaw=look.pitch=0;render()};$("v0").onclick=()=>{S.out=false;look.yaw=look.pitch=0;render()};$("rs").onclick=()=>{look.yaw=look.pitch=0;look.fov=58;update3d()};
 let dragging=null;box.addEventListener("pointerdown",e=>{dragging=[e.clientX,e.clientY];box.classList.add("drag");box.setPointerCapture(e.pointerId)});
 box.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-dragging[0],dy=e.clientY-dragging[1];dragging=[e.clientX,e.clientY];const k=S.out?.006:.0035;look.yaw+=dx*k;look.pitch=Math.max(-1,Math.min(1,look.pitch+dy*k));update3d()});
 const end=()=>{dragging=null;box.classList.remove("drag")};box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
 box.addEventListener("wheel",e=>{e.preventDefault();look.fov=Math.max(20,Math.min(80,look.fov+e.deltaY*.03));update3d()},{passive:false});
-addEventListener("resize",update3d);render();
+$("nm").onclick=()=>{S.n=Math.max(0,S.n-1);render()};$("np").onclick=()=>{S.n=Math.min(V.rows,S.n+1);render()};
+$("reset").onclick=()=>{Object.assign(S,{eye:1.20,st:1.70,out:false});look.yaw=look.pitch=0;look.fov=58;setVenue(V)};
+const tabs=[...document.querySelectorAll(".tabs button")],show=k=>{tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+k)};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show(q.get("tab")||"opts");
+addEventListener("resize",update3d);setVenue(V,true);
 </script></body></html>
