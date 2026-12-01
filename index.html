@@ -45,7 +45,8 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}.tabs button{border:1px solid #e6e2d8;border-bottom:0;background:#ece8dd;border-radius:14px 14px 0 0;padding:12px 18px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;color:var(--sub)}
 .tabs button[aria-selected=true]{background:#fff;color:var(--navy)}
 .panel{border-top-left-radius:0;margin-top:-1px}.panel[hidden]{display:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr;gap:0}#customf.two{grid-template-columns:1fr 1fr;gap:4px 14px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.under{display:grid;grid-template-columns:minmax(260px,1fr) 1.2fr;gap:14px;align-items:center;margin-top:12px}.under #now{font-size:16px}.under .bar{margin:6px 0 0}@media(max-width:700px){.under{grid-template-columns:1fr}}
 .viewbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 #view{aspect-ratio:16/9}
 @media(max-width:860px){.side{position:static}header p{display:block;margin-top:4px}}
@@ -56,12 +57,17 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
 <div>
   <div class="card" style="padding:14px 16px 14px">
     <div id="view"><div class="cap" id="cap"></div><div class="hint">끌어서 둘러보기 · 휠로 확대</div></div>
+    <div class="under"><div class="big" id="crowd" style="margin:0"><button id="b0" type="button">앞 관객 앉음</button><button id="b1" type="button">앞 관객 일어섬</button></div><div id="now"></div></div>
     <div class="viewbar"><div class="seg" role="group" aria-label="보는 위치"><button class="chip" id="v0" type="button">휠체어석에서 보기</button><button class="chip" id="bv" type="button">옆 위에서 보기</button><button class="chip" id="rs" type="button">처음 방향</button></div>
     <div class="legend" style="margin:0"><span><i style="background:#ffd166"></i>공연자</span><span><i style="background:#9fd0ff"></i>스크린</span><span><i style="background:#c0392b"></i>휠체어석</span></div></div>
     <h2 id="vt" hidden></h2>
   </div>
   <div class="card"><h2>옆에서 보면</h2><div id="sec"></div><p class="note">빨간 점이 휠체어석의 눈이고, 점선 아래는 보이지 않습니다. 주황색은 앉은 관객, 남색은 일어선 관객입니다.</p></div>
-  <div class="card"><h2 style="margin-bottom:12px">조건 바꾸기</h2><div class="two">
+</div>
+<div class="side">
+  <div class="card"><div class="field" style="margin-bottom:6px"><label for="venue">공연장</label><select id="venue" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select><small id="vnote"></small></div><div class="two" id="customf" hidden style="margin-top:10px"><div class="field" style="margin-bottom:8px"><label for="c_tread">줄 간격 (m)</label><input type="number" id="c_tread" step="0.01" min="0.5" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_riser">단 높이 (m)</label><input type="number" id="c_riser" step="0.01" min="0.05" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_step">자리와 앞줄의 높이 차 (m)</label><input type="number" id="c_step" step="0.01" min="0.01" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_rows">앞줄 수</label><input type="number" id="c_rows" step="1" min="1" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div></div></div>
+  <div id="result"></div>
+  <div class="card"><h2 style="margin-bottom:12px">조건 바꾸기</h2><div id="crowd2"><div class="field"><label for="n">바로 앞 몇 줄만 앉아 있다면 <b id="nv"></b></label><div class="stepper"><button type="button" id="nm" aria-label="한 줄 줄이기">−</button><input type="range" id="n" min="0" max="22" step="1"><button type="button" id="np" aria-label="한 줄 늘리기">+</button></div><small>그보다 앞쪽 줄은 일어선 것으로 봅니다.</small></div></div><div class="two">
     <div class="field"><label for="eye">휠체어에 앉은 눈높이 <b id="eyev"></b></label><input type="range" id="eye" min="1.05" max="1.35" step="0.05"></div>
     <div class="field" id="backf"><label for="back">앞 끝에서 눈까지의 거리 <b id="backv"></b></label><input type="range" id="back" min="0.3" max="1.9" step="0.02"><small>휠체어 자리의 앞 끝에서 잰 거리입니다. 앞으로 당길수록 내려다보는 각도가 커집니다.</small></div>
     <div class="field"><label for="up">휠체어 자리 높이기 <b id="upv"></b></label><input type="range" id="up" min="0" max="0.8" step="0.05"></div>
@@ -72,14 +78,7 @@ details.more{border-top:1px solid #eeeae0;margin-top:6px;padding-top:10px}detail
     </div></details>
     <button class="chip" id="reset" type="button" style="margin-top:6px">처음 조건으로</button>
   </div>
-</div>
-<div class="side">
-  <div class="card"><div class="field" style="margin-bottom:6px"><label for="venue">공연장</label><select id="venue" style="width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select><small id="vnote"></small></div><div class="two" id="customf" hidden style="margin-top:10px"><div class="field" style="margin-bottom:8px"><label for="c_tread">줄 간격 (m)</label><input type="number" id="c_tread" step="0.01" min="0.5" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_riser">단 높이 (m)</label><input type="number" id="c_riser" step="0.01" min="0.05" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_step">자리와 앞줄의 높이 차 (m)</label><input type="number" id="c_step" step="0.01" min="0.01" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div><div class="field" style="margin-bottom:8px"><label for="c_rows">앞줄 수</label><input type="number" id="c_rows" step="1" min="1" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div></div></div>
-  <div class="card" id="crowd"><h2 style="margin-bottom:10px">앞 관객이</h2>
-    <div class="big"><button id="b0" type="button">모두 앉음</button><button id="b1" type="button">모두 일어섬</button></div>
-    <div class="field"><label for="n">바로 앞 몇 줄만 앉히기 <b id="nv"></b></label><div class="stepper"><button type="button" id="nm" aria-label="한 줄 줄이기">−</button><input type="range" id="n" min="0" max="22" step="1"><button type="button" id="np" aria-label="한 줄 늘리기">+</button></div><small>그보다 앞쪽 줄은 일어선 것으로 봅니다.</small></div>
-  </div>
-  <div id="result"></div>
+
 </div></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="opts">무엇을 바꾸면 보일까요</button><button role="tab" data-t="scenes">언제 가려질까요</button><button role="tab" data-t="prio">현장에서 무엇부터 잴까요</button><button role="tab" data-t="sheet">점검표</button><button role="tab" data-t="about">계산에 쓴 값</button></div>
 <div class="card panel" id="p-opts"><p class="lead">공연자 키의 90% 이상이 보이는 것을 목표로, 대안마다 필요한 크기와 부담을 나란히 놓았습니다. 앞 관객이 앉아 있을 때와 일어섰을 때를 나눠 봅니다.</p><div id="opts"></div><p class="note">시설을 바꾸는 안은 안전과 통로, 동반자석을 함께 검토해야 합니다.</p></div>
@@ -111,6 +110,7 @@ const q=new URLSearchParams(location.search);
 let V=VENUES.find(v=>v.id===q.get("v"))||VENUES[0];
 const S={n:0,eye:1.20,st:1.70,up:0,sh:V.sh,dist:V.dist,back:V.back,out:false};
 for(const [a,b] of q)if(a in S)S[a]=a==="out"?b==="1":+b;
+if(!q.has("n"))S.n=V.rows;   // 처음에는 앞 관객이 모두 앉은 모습
 const $=id=>document.getElementById(id);
 // 좌표는 이 함수 하나에서 나온다. 계산, 단면, 3D가 모두 이것을 쓴다.
 // 휠체어석의 눈을 원점으로, 바로 앞줄부터 i=1..rows. x는 눈에서 그 줄 관객 머리까지 수평 거리, f는 그 줄 바닥 높이(플랫폼 윗면이 0)
@@ -194,8 +194,9 @@ function render(){const R=V.rows,L=lowest(S.n),sit=lowest(R),stand=lowest(0),nee
   const zone=R===0?`<div class="status ${sitOk?'ok':'no'}">난간 위로 공연자 키의 ${pct(sit.low)}%가 보입니다<small>같은 높이의 앞줄이 없어 앞 관객이 일어서도 달라지지 않습니다. 난간 꼭대기(${m2(V.rail.top)})보다 아래로 지나는 시선은 난간을 통해야 합니다. 난간이 맑고 투명하면 가리지 않고, 흐리거나 불투명하면 그만큼 가립니다.${railMax!==null&&railMax<V.rail.top?` 난간 꼭대기가 ${m2(railMax)} 이하이면 난간 위로 ${g}% 이상 보입니다.`:""}</small></div>`:!sitOk?`<div class="status no">앞 관객이 모두 앉아 있어도 목표에 못 미칩니다<small>공연자 키의 ${pct(sit.low)}%만 보입니다(목표 ${g}%). 앞 관객이 일어서면 ${pct(stand.low)}%입니다.${(()=>{const a=[];if(bSit!==null)a.push(`앞 끝에서 ${m2(bSit)} 안쪽으로 당겨 앉으면`);if(upSit!==null)a.push(`자리를 기본 높이보다 ${m2(upSit)} 높이면`);return a.length?" "+a.join(", 또는 ")+` 앉은 관객 너머로 ${g}% 이상 보입니다.`:""})()}</small></div>`
     :need===0?`<div class="status ok">앞 관객이 일어서도 보입니다<small>이 조건에서는 앞 관객이 모두 일어서도 공연자 키의 ${g}% 이상이 보입니다.</small></div>`
     :`<div class="status ok">바로 앞 ${need}줄이 앉아 있으면 보입니다<small>모두 앉으면 공연자 키의 ${pct(sit.low)}%, 모두 일어서면 ${pct(stand.low)}%가 보입니다. 바로 앞 ${need}줄이 앉아 있으면 그 앞이 일어서도 ${g}% 이상 보입니다.</small></div>`;
-  const who=R===0?"난간 위로 보이는 범위":S.n===0?"앞 관객이 모두 일어선 경우":S.n>=R?"앞 관객이 모두 앉은 경우":`바로 앞 ${S.n}줄이 앉고 그 앞은 일어선 경우`;
-  $("result").innerHTML=zone+`<div class="card" style="margin-bottom:14px"><h2>지금 화면: ${who}</h2><div style="font-size:15px">공연자 키(1.7 m) 가운데 <b>${pct(L.low)}%</b>가 보입니다. ${L.low<=0?"무대 바닥까지 보입니다.":L.low>20?"시선이 무대 위로 벗어납니다.":`무대 바닥에서 ${L.low.toFixed(1)} m 위부터 보입니다.`}</div><div class="bar"><i style="width:${pct(L.low)}%"></i></div></div>`;
+  const who=R===0?"난간 위로":S.n===0?"모두 일어섰을 때":S.n>=R?"모두 앉았을 때":`바로 앞 ${S.n}줄만 앉았을 때`;
+  $("result").innerHTML=zone;
+  $("now").innerHTML=`<div>${who}: 공연자 키의 <b style="font-size:22px">${pct(L.low)}%</b>가 보입니다</div><div class="bar"><i style="width:${pct(L.low)}%"></i></div>`;
   const shFor=l=>l.low<=T()?"지금 높이로 충족":(S.sh+l.low-T()>6?`해결되지 않음 (계산상 ${(S.sh+l.low-T()).toFixed(0)} m)`:`${(S.sh+l.low-T()).toFixed(1)} m 이상`);
   const upTxt=u=>u===null?"1.2 m로도 미달":u===0?"지금 높이로 충족":`기본 높이보다 ${m2(u)}${more(u)}`;
   const eyes=[1.05,1.10,1.15,1.20,1.25,1.30,1.35],warn='background:var(--warnbg);color:var(--warn)';
@@ -237,8 +238,8 @@ function render(){const R=V.rows,L=lowest(S.n),sit=lowest(R),stand=lowest(0),nee
   $("b0").setAttribute("aria-pressed",S.n>=R);$("b1").setAttribute("aria-pressed",S.n===0);$("bv").setAttribute("aria-pressed",S.out);$("v0").setAttribute("aria-pressed",!S.out);
   document.body.dataset.low=L.low.toFixed(3);document.body.dataset.keep=need;document.body.dataset.raise=upAll;
   section();update3d()}
-function setVenue(v,keep){V=v;if(!keep)Object.assign(S,{n:0,up:0,sh:V.sh,dist:V.dist,back:V.back});
-  $("n").max=V.rows;$("dist").min=Math.max(8,V.dist-20);$("dist").max=V.dist+10;$("backf").hidden=!V.backMax;$("crowd").hidden=!V.rows;if(V.backMax){$("back").min=V.backMin;$("back").max=V.backMax}
+function setVenue(v,keep){V=v;if(!keep)Object.assign(S,{n:V.rows,up:0,sh:V.sh,dist:V.dist,back:V.back});
+  $("n").max=V.rows;$("dist").min=Math.max(8,V.dist-20);$("dist").max=V.dist+10;$("backf").hidden=!V.backMax;$("crowd").hidden=$("crowd2").hidden=!V.rows;if(V.backMax){$("back").min=V.backMin;$("back").max=V.backMax}
   $("vnote").textContent=V.ok?"3D 모형에서 휠체어석의 높이를 읽은 곳입니다.":V.custom?"현장에서 잰 치수를 넣으면 어느 공연장이든 같은 계산을 합니다.":"객석 단은 모형에서 읽었고 휠체어 위치는 가정입니다.";$("customf").hidden=!V.custom;if(V.custom)for(const k of ["tread","riser","step","rows"])$("c_"+k).value=V[k];build();render()}
 $("venue").innerHTML=VENUES.map(v=>`<option value="${v.id}">${v.name}</option>`).join("");$("venue").value=V.id;$("venue").onchange=e=>setVenue(VENUES.find(v=>v.id===e.target.value));
 for(const k of ["tread","riser","step","rows"])$("c_"+k).oninput=e=>{const x=+e.target.value;if(!(x>0))return;V[k]=k==="rows"?Math.min(24,Math.round(x)):x;V.xy=genXY(V);V.drop=V.step+V.riser*V.rows;S.n=Math.min(S.n,V.rows);setVenue(V,true)};
